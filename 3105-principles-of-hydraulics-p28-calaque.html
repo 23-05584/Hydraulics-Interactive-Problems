@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -640,21 +639,15 @@
       overflow-x: auto;
     }
 
-    /* Final Dark Navy Result Cards (Matches Reference Bottom Cards) */
+    /* Final Dark Navy Result Cards (Strictly 2 Requested Answers: h_R & h_L) */
     .final-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 860px) {
-      .final-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .final-grid {
         grid-template-columns: 1fr;
       }
@@ -666,13 +659,13 @@
       border: 1px solid #1e3a5f;
       border-bottom: 3px solid var(--gold);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 18px 22px;
       box-shadow: 0 6px 18px rgba(10, 25, 47, 0.14);
     }
 
     .result-label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #cbd5e1;
       margin-bottom: 6px;
@@ -680,7 +673,7 @@
 
     .result-value {
       display: block;
-      font-size: 1.48rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--gold);
       line-height: 1.25;
@@ -688,12 +681,12 @@
 
     .result-note {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: #e2e8f0;
       margin-top: 5px;
     }
 
-    /* Summary Table */
+    /* Supporting Breakdown Table */
     .final-answers-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -701,10 +694,24 @@
       padding: 18px 20px;
     }
 
+    .table-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
     .final-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.87rem;
+      min-width: 540px;
       background: #ffffff;
       border-radius: 8px;
       overflow: hidden;
@@ -1161,11 +1168,11 @@
         <ol class="steps-grid" id="p1-steps"></ol>
       </div>
 
-      <!-- FINAL ANSWERS (Dark Navy & Gold Cards) -->
+      <!-- FINAL ANSWERS (Strictly 2 Dark Navy & Gold Cards: h_R & h_L) -->
       <div class="section-block">
         <div class="section-label">
           <span>Final Answers</span>
-          <span class="sub">Verified SI Summary</span>
+          <span class="sub">Ultimate Heights (h<sub>R</sub> &amp; h<sub>L</sub>)</span>
         </div>
 
         <div class="final-grid">
@@ -1180,63 +1187,54 @@
             <strong id="p1-out-hL" class="result-value">125.62 mm</strong>
             <span id="p1-out-hL-sub" class="result-note">12.56 cm (0.1256 m)</span>
           </div>
-
-          <div class="result-box">
-            <span class="result-label">3. Poured Column (<i>h</i>)</span>
-            <strong id="p1-out-h" class="result-value">152.79 mm</strong>
-            <span id="p1-out-h-sub" class="result-note">15.28 cm in right leg</span>
-          </div>
-
-          <div class="result-box">
-            <span class="result-label">4. Differential Rise (<i>R</i>)</span>
-            <strong id="p1-out-R" class="result-value">11.23 mm</strong>
-            <span id="p1-out-x-sub" class="result-note">Interface x = 114.38 mm</span>
-          </div>
         </div>
 
         <div class="final-answers-box">
-          <table class="final-table">
-            <thead>
-              <tr>
-                <th>Quantity</th>
-                <th>Symbol</th>
-                <th>Computed Value (mm)</th>
-                <th>Equivalent Value (cm / m / kPa)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Poured Fluid Column Height</td>
-                <td><i>h</i></td>
-                <td class="val-cell" id="p1-fin-h">152.79 mm</td>
-                <td class="val-cell" id="p1-fin-h-alt">15.28 cm (0.1528 m)</td>
-              </tr>
-              <tr>
-                <td>Bottom Fluid Rise Above Datum 2&ndash;2</td>
-                <td><i>R</i></td>
-                <td class="val-cell" id="p1-fin-R">11.23 mm</td>
-                <td class="val-cell" id="p1-fin-R-alt">1.12 cm (p&#x2082; = 1.499 kPa)</td>
-              </tr>
-              <tr>
-                <td>Interface Level Above Base</td>
-                <td><i>x</i></td>
-                <td class="val-cell" id="p1-fin-x">114.38 mm</td>
-                <td class="val-cell" id="p1-fin-x-alt">Drop from h&#x2080;: 5.62 mm</td>
-              </tr>
-              <tr class="main-row">
-                <td>Right-Hand Leg Ultimate Height (Final Answer 1)</td>
-                <td><i>h</i><sub>R</sub></td>
-                <td class="val-cell" id="p1-fin-hR-row">267.17 mm</td>
-                <td class="val-cell" id="p1-fin-hR-alt">26.72 cm (0.2672 m)</td>
-              </tr>
-              <tr class="main-row">
-                <td>Left-Hand Leg Ultimate Height (Final Answer 2)</td>
-                <td><i>h</i><sub>L</sub></td>
-                <td class="val-cell" id="p1-fin-hL-row">125.62 mm</td>
-                <td class="val-cell" id="p1-fin-hL-alt">12.56 cm (0.1256 m)</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-heading">Supporting Intermediate Values &amp; Summary</div>
+          <div class="table-scroll">
+            <table class="final-table">
+              <thead>
+                <tr>
+                  <th>Quantity</th>
+                  <th>Symbol</th>
+                  <th>Computed Value (mm)</th>
+                  <th>Equivalent Value (cm / m / kPa)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Poured Fluid Column Height</td>
+                  <td><i>h</i></td>
+                  <td class="val-cell" id="p1-fin-h">152.79 mm</td>
+                  <td class="val-cell" id="p1-fin-h-alt">15.28 cm (0.1528 m)</td>
+                </tr>
+                <tr>
+                  <td>Bottom Fluid Rise Above Datum 2&ndash;2</td>
+                  <td><i>R</i></td>
+                  <td class="val-cell" id="p1-fin-R">11.23 mm</td>
+                  <td class="val-cell" id="p1-fin-R-alt">1.12 cm (p&#x2082; = 1.499 kPa)</td>
+                </tr>
+                <tr>
+                  <td>Interface Level Above Base</td>
+                  <td><i>x</i></td>
+                  <td class="val-cell" id="p1-fin-x">114.38 mm</td>
+                  <td class="val-cell" id="p1-fin-x-alt">Drop from h&#x2080;: 5.62 mm</td>
+                </tr>
+                <tr class="main-row">
+                  <td>Right-Hand Leg Ultimate Height (Final Answer 1)</td>
+                  <td><i>h</i><sub>R</sub></td>
+                  <td class="val-cell" id="p1-fin-hR-row">267.17 mm</td>
+                  <td class="val-cell" id="p1-fin-hR-alt">26.72 cm (0.2672 m)</td>
+                </tr>
+                <tr class="main-row">
+                  <td>Left-Hand Leg Ultimate Height (Final Answer 2)</td>
+                  <td><i>h</i><sub>L</sub></td>
+                  <td class="val-cell" id="p1-fin-hL-row">125.62 mm</td>
+                  <td class="val-cell" id="p1-fin-hL-alt">12.56 cm (0.1256 m)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div class="rounding-note" id="p1-rounding-note">
             <strong>Precision note:</strong> This solver retains full floating-point precision through every step. Gage pressure at datum 2&ndash;2 uses &gamma;<sub>w</sub> = 9,810 N/m<sup>3</sup>.
@@ -1294,17 +1292,13 @@
       const hintSgm = document.getElementById("p1-hint-sgm");
       const hintSgp = document.getElementById("p1-hint-sgp");
 
-      // Final Navy Cards
+      // Final Navy Cards (Strictly 2 Answers: h_R & h_L)
       const outHR = document.getElementById("p1-out-hR");
       const outHRSub = document.getElementById("p1-out-hR-sub");
       const outHL = document.getElementById("p1-out-hL");
       const outHLSub = document.getElementById("p1-out-hL-sub");
-      const outH = document.getElementById("p1-out-h");
-      const outHSub = document.getElementById("p1-out-h-sub");
-      const outR = document.getElementById("p1-out-R");
-      const outXSub = document.getElementById("p1-out-x-sub");
 
-      // Final Summary Table
+      // Supporting Breakdown Table
       const finH = document.getElementById("p1-fin-h");
       const finHAlt = document.getElementById("p1-fin-h-alt");
       const finR = document.getElementById("p1-fin-R");
@@ -1443,7 +1437,7 @@
         elError.classList.add("visible");
 
         [
-          outHR, outHRSub, outHL, outHLSub, outH, outHSub, outR, outXSub,
+          outHR, outHRSub, outHL, outHLSub,
           finH, finHAlt, finR, finRAlt, finX, finXAlt,
           finHRRow, finHRAlt, finHLRow, finHLAlt
         ].forEach((el) => {
@@ -1695,21 +1689,17 @@
         const head_mm_w = h * sgp;
         const p2_kPa = ((head_mm_w / 1000) * GAMMA_W) / 1000;
 
-        // Final Navy Cards
+        // Final Navy Cards (Strictly 2 Answers: h_R & h_L)
         outHR.textContent = `${fmt(hR, 2)} mm`;
         outHRSub.textContent = `${fmt(hR / 10, 2)} cm (${fmt(hR / 1000, 4)} m)`;
         outHL.textContent = `${fmt(hL, 2)} mm`;
         outHLSub.textContent = `${fmt(hL / 10, 2)} cm (${fmt(hL / 1000, 4)} m)`;
-        outH.textContent = `${fmt(h, 2)} mm`;
-        outHSub.textContent = `${fmt(h_cm, 2)} cm poured column`;
-        outR.textContent = `${fmt(R, 2)} mm`;
-        outXSub.textContent = `Interface x = ${fmt(x, 2)} mm`;
 
         elBanner.classList.remove("invalid");
         elStatusText.textContent = `✓ EQUILIBRIUM & VOLUME VERIFIED — Right leg dropped ${fmt(dropRight, 2)} mm, left leg rose ${fmt(riseLeft, 2)} mm (x = ${fmt(x, 2)} mm > 0)`;
         elStatusExtra.textContent = `p₂ = ${fmt(p2_kPa, 3)} kPa (${fmt(head_mm_w, 2)} mm H₂O)`;
 
-        // Summary Table
+        // Supporting Breakdown Table
         finH.textContent = `${fmt(h, 2)} mm`;
         finHAlt.textContent = `${fmt(h_cm, 2)} cm (${fmt(h / 1000, 4)} m)`;
         finR.textContent = `${fmt(R, 2)} mm`;
