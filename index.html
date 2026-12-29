@@ -1,0 +1,719 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>CE 3105 Hydraulics Hub — CE Hub</title>
+  <style>
+    /* =====================================================================
+       COLOR PALETTE — Matched to Reference (CE Hub Navy & Gold Theme)
+       ===================================================================== */
+    :root {
+      --navy: #0a192f;            /* Primary Deep Navy (Header, buttons, footer) */
+      --navy-light: #112240;      /* Secondary Navy */
+      --primary: #1e56a0;         /* Engineering Blue (Accents & links) */
+      --primary-soft: #eff6ff;    /* Soft Blue Tint */
+      --primary-border: #bfdbfe;  /* Soft Blue Border */
+      --gold: #facc15;            /* Highlight Gold/Yellow */
+      --gold-dark: #eab308;       /* Hover Gold */
+      --gold-soft: #fefce8;       /* Soft Yellow Tint */
+      --gold-border: #fde047;     /* Soft Yellow Border */
+      --bg: #eef2f6;              /* Page Background */
+      --surface: #ffffff;         /* Card Surface */
+      --surface-alt: #f8fafc;     /* Inner Panel Surface */
+      --border: #e2e8f0;          /* Standard Border */
+      --text: #0f172a;            /* Primary Text */
+      --muted: #64748b;           /* Secondary Text */
+      --safe-bg: #ecfdf5;
+      --safe-text: #065f46;
+      --safe-dot: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Header (Matches CE Hub Reference) */
+    .site-header {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 4px solid var(--gold);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(10, 25, 47, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .topic-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .header-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    /* Navigation Links */
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--gold);
+    }
+
+    .nav-link.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .nav-link.active:hover {
+      background: var(--gold-dark);
+      color: var(--navy);
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1180px;
+      margin: 30px auto 56px;
+      padding: 0 16px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 28px rgba(10, 25, 47, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-tag {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-tag.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--navy);
+    }
+
+    /* Grid Layout: Profile Left, Folder Right */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card Box */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(10, 25, 47, 0.05);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      text-align: center;
+    }
+
+    .img-container {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      border: 4px solid var(--gold);
+      overflow: hidden;
+      background: #e2e8f0;
+      box-shadow: 0 6px 16px rgba(10, 25, 47, 0.14);
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .profile-sub {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .profile-meta-list {
+      text-align: left;
+      list-style: none;
+      margin-bottom: 20px;
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+
+    .profile-meta-list li {
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .profile-meta-list li span:first-child {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .profile-meta-list li span:last-child {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    /* Folder Path Strip */
+    .folder-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .folder-icon {
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Problem Cards */
+    .problem-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .problem-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      background: var(--surface);
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--navy);
+      border-radius: 12px 0 0 12px;
+      transition: background 0.18s ease;
+      pointer-events: none;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 25, 47, 0.08);
+      border-color: var(--primary-border);
+    }
+
+    .problem-card:hover::before {
+      background: var(--gold);
+    }
+
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .p-badge {
+      background: var(--gold-soft);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .p-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .p-title a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .p-title a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .problem-card:hover .p-title a,
+    .p-title a:hover {
+      color: var(--primary);
+    }
+
+    .p-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .p-tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .p-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .p-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .p-status {
+      font-size: 0.78rem;
+      color: var(--safe-text);
+      background: var(--safe-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--safe-dot);
+      border-radius: 50%;
+    }
+
+    .p-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .p-btn:hover,
+    .problem-card:hover .p-btn {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 0.82rem;
+      border-top: 4px solid var(--gold);
+      margin-top: auto;
+    }
+
+    .site-footer p + p {
+      margin-top: 5px;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">CE Hub</span>
+        <span class="topic-pill">CE 3105</span>
+        <h1 class="header-title">Hydraulics Interactive Hub</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="details.html" class="nav-link">My Details</a>
+        <a href="#hydraulics" class="nav-link">Interactive Problems</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Hero / Repository Summary -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <h1>Hydraulics Interactive Solvers</h1>
+        <p>An interactive, verified suite of single-file solvers exploring closed rotating vessels, fluid manometers, and multi-reservoir branching pipe networks under Darcy-Weisbach conditions.</p>
+      </div>
+      <div class="hero-meta">
+        <span class="badge-tag gold">SI Units</span>
+        <span class="badge-tag">CE Board Verified</span>
+        <span class="badge-tag">GitHub Pages</span>
+      </div>
+    </section>
+
+    <!-- Content Grid: Sidebar Details + Interactive Problems -->
+    <div class="main-grid">
+      <!-- Sidebar Details -->
+      <aside class="card-box">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M10.5 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM13.5 5a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0ZM1.5 15a4.5 4.5 0 0 1 9 0h-1.5a3 3 0 0 0-6 0Zm11-3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm1.5 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Zm-2 3.5h1.5a4.5 4.5 0 0 0-4.5-4.5v1.5a3 3 0 0 1 3 3Z"/></svg>
+            My Details
+          </h2>
+          <span class="badge-tag gold" style="font-size: 0.65rem; padding: 3px 9px;">Profile</span>
+        </div>
+        <div class="card-body profile-card">
+          <div class="img-container">
+            <img src="picture.jfif" alt="Profile Picture" onerror="this.src='https://via.placeholder.com/140?text=Profile+Pic'; this.style.opacity='0.6';" />
+          </div>
+          <h3 class="profile-name">Aira Mae M. Calaque</h3>
+          <p class="profile-sub">Civil Engineering Student</p>
+
+          <ul class="profile-meta-list">
+            <li><span>Course:</span> <span>CE 3105</span></li>
+            <li><span>Subject:</span> <span>Hydraulics</span></li>
+            <li><span>Term:</span> <span>AY 2026-2027</span></li>
+            <li><span>Platform:</span> <span>GitHub Pages</span></li>
+          </ul>
+
+          <a href="details.html" class="btn-action">
+            View Full Details
+            <svg height="14" width="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8 8.22 4.28a.75.75 0 0 1 0-1.06Z"/><path d="M1.75 8a.75.75 0 0 1 .75-.75h9.5a.75.75 0 0 1 0 1.5h-9.5A.75.75 0 0 1 1.75 8Z"/></svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Hydraulics Interactive Problems -->
+      <section class="card-box" id="hydraulics">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="folder-icon" height="18" width="18" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.586l-1.28-1.28A1.75 1.75 0 0 0 5.06 1H1.75ZM1.5 2.75a.25.25 0 0 1 .25-.25h3.31a.25.25 0 0 1 .177.073l1.52 1.52a.25.25 0 0 0 .177.073H14.25a.25.25 0 0 1 .25.25v1.5h-13v-3.25Zm13 4.25v6.25a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V7h13Z"/></svg>
+            Interactive-Problem-Solver/
+          </h2>
+          <span class="badge-tag" style="font-size: 0.65rem; padding: 3px 9px;">3 Solvers</span>
+        </div>
+        <div class="card-body">
+          <div class="folder-top">
+            <span class="folder-icon">&#128193;</span>
+            <span>main / Interactive-Problem-Solver /</span>
+          </div>
+
+          <div class="problem-grid">
+            <!-- Problem 28 -->
+            <article class="problem-card">
+              <div>
+                <div class="p-head">
+                  <h3 class="p-title">
+                    <a href="3105-principles-of-hydraulics-p28-calaque.html">
+                      Problem 28: Ultimate Heights in a U-Tube
+                    </a>
+                  </h3>
+                  <span class="p-badge">Problem 28</span>
+                </div>
+                <p class="p-desc">Determines the ultimate fluid heights h<sub>L</sub> and h<sub>R</sub> in a 10 mm U-tube after pouring 12 mL of water over an initial 120 mm mercury column using volume conservation and hydrostatic equilibrium.</p>
+                <div class="p-tags">
+                  <span class="p-tag">Manometers</span>
+                  <span class="p-tag">Mercury &amp; Water</span>
+                  <span class="p-tag">Fluid Equilibrium</span>
+                  <span class="p-tag">SI Units</span>
+                </div>
+              </div>
+              <div class="p-footer">
+                <span class="p-status">
+                  <span class="p-status-dot"></span>
+                  Interactive &bull; Live
+                </span>
+                <a href="3105-principles-of-hydraulics-p28-calaque.html" class="p-btn">
+                  Launch Problem 28 &rarr;
+                </a>
+              </div>
+            </article>
+
+            <!-- Problem 29 -->
+            <article class="problem-card">
+              <div>
+                <div class="p-head">
+                  <h3 class="p-title">
+                    <a href="3105-rotating-vessels-p29-calaque.html">
+                      Problem 29: Rotating Closed Cylinder
+                    </a>
+                  </h3>
+                  <span class="p-badge">Problem 29</span>
+                </div>
+                <p class="p-desc">Calculates the required angular speed (&omega; and RPM) and total lateral side pressure force on a 1.90 m diameter, 2.75 m tall closed oil cylinder.</p>
+                <div class="p-tags">
+                  <span class="p-tag">Rotating Vessel</span>
+                  <span class="p-tag">Paraboloid of Revolution</span>
+                  <span class="p-tag">CE Board Nov 1993</span>
+                  <span class="p-tag">Pressure Force</span>
+                </div>
+              </div>
+              <div class="p-footer">
+                <span class="p-status">
+                  <span class="p-status-dot"></span>
+                  Interactive &bull; Live
+                </span>
+                <a href="3105-rotating-vessels-p29-calaque.html" class="p-btn">
+                  Launch Problem 29 &rarr;
+                </a>
+              </div>
+            </article>
+
+            <!-- Problem 30 -->
+            <article class="problem-card">
+              <div>
+                <div class="p-head">
+                  <h3 class="p-title">
+                    <a href="3105-multiple-reservoir-p30-calaque.html">
+                      Problem 30: Multi-Reservoir Pipe Network
+                    </a>
+                  </h3>
+                  <span class="p-badge">Problem 30</span>
+                </div>
+                <p class="p-desc">Solves the flow in each of 5 pipes and water-surface elevation of Reservoir C in a branching four-reservoir network using Darcy-Weisbach head loss and junction continuity balance.</p>
+                <div class="p-tags">
+                  <span class="p-tag">Pipe Networks</span>
+                  <span class="p-tag">Darcy-Weisbach</span>
+                  <span class="p-tag">Multi-Reservoir</span>
+                  <span class="p-tag">SI Units</span>
+                </div>
+              </div>
+              <div class="p-footer">
+                <span class="p-status">
+                  <span class="p-status-dot"></span>
+                  Interactive &bull; Live
+                </span>
+                <a href="3105-multiple-reservoir-p30-calaque.html" class="p-btn">
+                  Launch Problem 30 &rarr;
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Civil Engineering Portfolio &bull; CE 3105 Principles of Hydraulics &bull; Hosted on GitHub Pages</p>
+    <p>Built with HTML5, CSS3, SVG, and Vanilla JavaScript</p>
+  </footer>
+
+</body>
+</html>
