@@ -1,0 +1,2023 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>PROBLEM 29: Rotating Closed Cylinder — CE Hub</title>
+
+  <style>
+    /* =====================================================================
+       COLOR PALETTE — Matched to Reference (CE Hub Navy & Gold Theme)
+       ===================================================================== */
+    :root {
+      --navy: #0a192f;            /* Primary Deep Navy (Header, result cards) */
+      --navy-light: #112240;      /* Secondary Navy */
+      --primary: #1e56a0;         /* Engineering Blue (Step badges & accents) */
+      --primary-soft: #eff6ff;    /* Soft Blue Tint */
+      --primary-border: #bfdbfe;  /* Soft Blue Border */
+      --gold: #facc15;            /* Highlight Gold/Yellow */
+      --gold-dark: #eab308;       /* Hover Gold */
+      --gold-soft: #fefce8;       /* Soft Yellow Tint */
+      --gold-border: #fde047;     /* Soft Yellow Border */
+      --bg: #eef2f6;              /* Page Background */
+      --surface: #ffffff;         /* Card Surface */
+      --surface-alt: #f8fafc;     /* Inner Panel Surface */
+      --border: #e2e8f0;          /* Standard Border */
+      --text: #0f172a;            /* Primary Text */
+      --muted: #64748b;           /* Secondary / Unit Text */
+      --safe-bg: #ecfdf5;         /* Valid Banner Fill */
+      --safe-border: #a7f3d0;     /* Valid Banner Border */
+      --safe-text: #065f46;       /* Valid Banner Text */
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Header (Matches CE Hub Reference) */
+    .site-header {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 4px solid var(--gold);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(10, 25, 47, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .topic-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .header-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, transform 0.12s;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-btn.primary {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .nav-btn.primary:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1140px;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+    }
+
+    .solver-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(10, 25, 47, 0.07);
+      overflow: hidden;
+    }
+
+    .card-top {
+      padding: 22px 28px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .source-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .convention-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 1px solid var(--gold-border);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Dynamic Problem Statement */
+    .problem-box {
+      margin: 18px 28px 0;
+      padding: 14px 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .live-val {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid var(--primary-border);
+    }
+
+    /* Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 385px 1fr;
+      gap: 24px;
+      padding: 22px 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .card-top,
+      .section-block {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .problem-box {
+        margin: 16px 18px 0;
+      }
+    }
+
+    .sub-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label span.sub {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.76rem;
+    }
+
+    /* Controls */
+    .param-group {
+      margin-bottom: 14px;
+    }
+
+    .param-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .param-header label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .param-unit-hint {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 1fr 122px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .num-wrap {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .num-wrap input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+    }
+
+    .num-wrap input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(30, 86, 160, 0.16);
+      position: relative;
+      z-index: 1;
+    }
+
+    .unit-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 7px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 8px 8px 0;
+      white-space: nowrap;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .preset-btn {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold);
+    }
+
+    .preset-btn:focus-visible,
+    .btn-reset:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-reset {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--gold);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--gold-dark);
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      font-size: 0.83rem;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+
+    .error-box ul {
+      margin: 4px 0 0 18px;
+    }
+
+    /* Diagram Container */
+    .diagram-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .diagram-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-note {
+      margin-top: 10px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Full-Width Content Sections */
+    .section-block {
+      padding: 0 28px 24px;
+    }
+
+    /* =====================================================================
+       PURE HTML/CSS STACKED FRACTIONS & RADICALS (No external CDN needed)
+       ===================================================================== */
+    .math-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      color: var(--text);
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .math-line.formula-center {
+      font-size: 1rem;
+      margin: 8px 0;
+    }
+
+    .math-line.note {
+      font-size: 0.86rem;
+      color: #475569;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin-top: 6px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.94em;
+      line-height: 1.15;
+    }
+
+    .frac > .num {
+      border-bottom: 1.5px solid var(--text);
+      padding: 0 6px 2px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .paren-lg {
+      font-size: 1.85em;
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+    }
+
+    .sqrt-sign {
+      font-size: 1.25em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      margin-right: 1px;
+    }
+
+    .sqrt-body {
+      border-top: 1.5px solid var(--text);
+      padding: 2px 5px 0 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .overbar {
+      text-decoration: overline;
+    }
+
+    .math-res {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    .math-sep {
+      color: #94a3b8;
+      margin: 0 6px;
+    }
+
+    /* Formulas Grid */
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .formulas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .formulas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .formula-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .formula-name {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .formula-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--safe-bg);
+      border: 1px solid var(--safe-border);
+      color: var(--safe-text);
+    }
+
+    .status-banner.invalid {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* Step-by-Step Cards */
+    .steps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 2px 6px rgba(10, 25, 47, 0.03);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .step-badge--yellow {
+      background: var(--gold-soft);
+      color: var(--navy);
+      border-color: var(--gold-border);
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .step-body {
+      padding: 2px 0;
+      overflow-x: auto;
+    }
+
+    /* Final Dark Navy Result Cards */
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .final-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-box {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid #1e3a5f;
+      border-bottom: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(10, 25, 47, 0.14);
+    }
+
+    .result-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .result-value {
+      display: block;
+      font-size: 1.46rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+
+    .result-note {
+      display: block;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      margin-top: 5px;
+    }
+
+    /* Summary Table */
+    .final-answers-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .final-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 540px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .final-table th,
+    .final-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .final-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      background: #f1f5f9;
+    }
+
+    .final-table td.val-cell {
+      font-weight: 700;
+      color: var(--navy);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .final-table tr.main-row td {
+      background: var(--gold-soft);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .rounding-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+
+    .rounding-note p + p {
+      margin-top: 6px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav-box {
+      padding: 16px 20px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .bottom-nav-box .nav-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .bottom-nav-box .nav-btn:hover {
+      background: var(--navy-light);
+    }
+
+    .bottom-nav-box .nav-btn.primary {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .footer-bar {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header Banner -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">CE Hub</span>
+        <span class="topic-pill">Hydraulics</span>
+        <h1 class="header-title">Rotating Closed Cylinder</h1>
+      </div>
+      <div class="header-actions">
+        <a href="3105-principles-of-hydraulics-p28-calaque.html" class="nav-btn">&larr; Prev (P28)</a>
+        <a href="index.html#hydraulics" class="nav-btn primary">&larr; Back to Folder</a>
+        <a href="3105-multiple-reservoir-p30-calaque.html" class="nav-btn">Next (P30) &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="solver-card" id="solver-p29" aria-labelledby="p29-heading">
+      <!-- Card Title -->
+      <div class="card-top">
+        <div>
+          <h2 id="p29-heading">Problem 29: Rotating Closed Cylinder</h2>
+          <span class="source-tag">Fluid Mechanics and Hydraulics &bull; Gillesania, D.I.T. (Problem 4-15 &bull; CE Board Nov 1993)</span>
+        </div>
+        <span class="convention-tag">Metric / SI Units (m, kg/cm&sup2;, kgf, MN)</span>
+      </div>
+
+      <!-- Dynamic Problem Statement -->
+      <div class="problem-box">
+        <strong>Problem Statement:</strong> A <span class="live-val" id="p29-stmt-d">1.90 m</span> diameter closed cylinder,
+        <span class="live-val" id="p29-stmt-H">2.75 m</span> high is completely filled with
+        <span id="p29-stmt-fluid">oil</span> having sp. gr. of <span class="live-val" id="p29-stmt-sg">0.80</span>
+        under a pressure of <span class="live-val" id="p29-stmt-p1">5.0 kg/cm&sup2;</span> at the top.
+        <strong>(a)</strong> What angular speed can be imposed on the cylinder so that the maximum pressure at the bottom of the tank is
+        <span class="live-val" id="p29-stmt-p2">14.0 kg/cm&sup2;</span>?
+        <strong>(b)</strong> Compute the pressure force exerted by <span id="p29-stmt-fluid2">oil</span> on the side of the tank in kg.
+      </div>
+
+      <!-- Two-Column Workspace -->
+      <div class="workspace-grid">
+        <aside class="sub-panel">
+          <div class="section-label">
+            <span>Interactive Parameters</span>
+            <span class="sub">Edit or Drag</span>
+          </div>
+
+          <!-- Cylinder Inner Diameter (d) -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p29-d">Cylinder Inner Diameter (<i>d</i>)</label>
+              <span class="param-unit-hint" id="p29-hint-d">r = 0.950 m</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p29-d-slider" min="0.5" max="5.0" step="0.05" value="1.90" aria-label="Cylinder diameter slider" />
+              <div class="num-wrap">
+                <input type="number" id="p29-d" value="1.90" step="0.05" min="0.1" aria-label="Cylinder diameter value in meters" />
+                <span class="unit-pill">m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cylinder Height (H) -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p29-H">Cylinder Height (<i>H</i>)</label>
+              <span class="param-unit-hint" id="p29-hint-H">H/2 = 1.375 m</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p29-H-slider" min="0.5" max="8.0" step="0.05" value="2.75" aria-label="Cylinder height slider" />
+              <div class="num-wrap">
+                <input type="number" id="p29-H" value="2.75" step="0.05" min="0.1" aria-label="Cylinder height value in meters" />
+                <span class="unit-pill">m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specific Gravity of Fluid (SG) -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p29-sg">Specific Gravity of Fluid (<i>SG</i>)</label>
+              <span class="param-unit-hint" id="p29-hint-sg">Oil (&gamma; = 800 kg/m&sup3;)</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p29-sg-slider" min="0.50" max="2.00" step="0.01" value="0.80" aria-label="Specific gravity slider" />
+              <div class="num-wrap">
+                <input type="number" id="p29-sg" value="0.80" step="0.01" min="0.05" aria-label="Specific gravity value" />
+                <span class="unit-pill">SG</span>
+              </div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn sg-preset" data-sg="0.80">Oil (0.80)</button>
+              <button type="button" class="preset-btn sg-preset" data-sg="1.00">Water (1.00)</button>
+              <button type="button" class="preset-btn sg-preset" data-sg="0.82">Kerosene (0.82)</button>
+              <button type="button" class="preset-btn sg-preset" data-sg="1.26">Glycerin (1.26)</button>
+            </div>
+          </div>
+
+          <!-- Top Center Pressure (p1) -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p29-p1">Top Center Pressure (<i>p</i><sub>1</sub>)</label>
+              <span class="param-unit-hint" id="p29-hint-p1">p<sub>1</sub>/&gamma; = 62.50 m</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p29-p1-slider" min="0" max="20" step="0.1" value="5.0" aria-label="Top center pressure slider" />
+              <div class="num-wrap">
+                <input type="number" id="p29-p1" value="5.0" step="0.1" min="0" aria-label="Top center pressure value in kg per sq cm" />
+                <span class="unit-pill">kg/cm&sup2;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Max Bottom Pressure (p2) -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p29-p2">Max Bottom Pressure (<i>p</i><sub>2</sub>)</label>
+              <span class="param-unit-hint" id="p29-hint-p2">p<sub>2</sub>/&gamma; = 175.00 m</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p29-p2-slider" min="1" max="40" step="0.1" value="14.0" aria-label="Max bottom pressure slider" />
+              <div class="num-wrap">
+                <input type="number" id="p29-p2" value="14.0" step="0.1" min="0.1" aria-label="Max bottom pressure value in kg per sq cm" />
+                <span class="unit-pill">kg/cm&sup2;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gravity Acceleration (g) -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p29-g">Gravity Acceleration (<i>g</i>)</label>
+              <span class="param-unit-hint" id="p29-hint-g">Standard metric</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p29-g-slider" min="9.70" max="9.90" step="0.005" value="9.81" aria-label="Gravity acceleration slider" />
+              <div class="num-wrap">
+                <input type="number" id="p29-g" value="9.81" step="0.005" min="1" aria-label="Gravity acceleration value in meters per second squared" />
+                <span class="unit-pill">m/s&sup2;</span>
+              </div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn g-preset" data-g="9.81">9.81 m/s&sup2;</button>
+              <button type="button" class="preset-btn g-preset" data-g="9.80665">9.80665 m/s&sup2;</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-reset" id="p29-reset-btn">
+            Reset to Default Values (Problem 29)
+          </button>
+
+          <div class="error-box" id="p29-error" role="alert" aria-live="polite"></div>
+        </aside>
+
+        <!-- Live Side-by-Side SVG Diagram -->
+        <div class="diagram-panel">
+          <div class="section-label">
+            <span>Live Schematic: Developed Side Wall &amp; Rotating Cylinder</span>
+            <span class="sub">Schematic Scale</span>
+          </div>
+          <svg id="p29-svg" viewBox="0 0 680 395" role="img" aria-label="Side-by-side schematic showing developed lateral cylinder wall area on the left and rotating closed cylinder with imaginary liquid surface paraboloid on the right">
+            <defs>
+              <marker id="p29-arr-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0a192f" />
+              </marker>
+              <marker id="p29-arr-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#0a192f" />
+              </marker>
+              <marker id="p29-blue-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e56a0" />
+              </marker>
+              <marker id="p29-blue-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#1e56a0" />
+              </marker>
+              <marker id="p29-rot-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e56a0" />
+              </marker>
+              <pattern id="p29-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="7" height="7" fill="#f1f5f9" />
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="1.35" />
+              </pattern>
+              <linearGradient id="p29-oil-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72" />
+                <stop offset="28%" stop-color="#fef3c7" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#fffbeb" stop-opacity="0.95" />
+                <stop offset="72%" stop-color="#fde68a" stop-opacity="0.80" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.58" />
+              </linearGradient>
+              <linearGradient id="p29-water-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.72" />
+                <stop offset="28%" stop-color="#dbeafe" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#eff6ff" stop-opacity="0.96" />
+                <stop offset="72%" stop-color="#93c5fd" stop-opacity="0.78" />
+                <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.62" />
+              </linearGradient>
+            </defs>
+            <g id="p29-svg-layer"></g>
+          </svg>
+          <div class="diagram-note">
+            Note: Vertical head dimensions (<strong><i>p</i><sub>1</sub>/&gamma;</strong>, <strong><i>h</i></strong>, <strong><i>h</i><sub>2</sub></strong>) are compressed schematically relative to cylinder height <strong><i>H</i></strong> so the entire imaginary liquid surface fits in view.
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMULAS TO BE USED (Pure HTML/CSS Stacked Fractions) -->
+      <div class="section-block">
+        <div class="section-label">
+          <span>Formulas to be Used</span>
+          <span class="sub">Closed Rotating Vessel &amp; Hydrostatic Side Pressure Equations</span>
+        </div>
+
+        <div class="formulas-grid">
+          <div class="formula-card">
+            <div class="formula-name">1. Unit Weight of Fluid</div>
+            <div class="math-line formula-center">
+              <span>&gamma; = <i>SG</i> &times; &gamma;<sub><i>w</i></sub></span>
+            </div>
+            <div class="formula-note">&gamma;<sub>w</sub> = 1,000 kg/m<sup>3</sup> = 0.001 kg/cm<sup>3</sup></div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">2. Pressure Heads</div>
+            <div class="math-line formula-center">
+              <span><i>h</i><sub>1</sub> =</span>
+              <span class="frac"><span class="num"><i>p</i><sub>1</sub></span><span class="den">&gamma;</span></span>
+              <span class="math-sep">|</span>
+              <span><i>h</i><sub>2</sub> =</span>
+              <span class="frac"><span class="num"><i>p</i><sub>2</sub></span><span class="den">&gamma;</span></span>
+            </div>
+            <div class="formula-note">Convert cm to m by dividing by 100</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">3. Paraboloid Height (<i>h</i>)</div>
+            <div class="math-line formula-center">
+              <span><i>h</i> = <i>h</i><sub>2</sub> &minus; <i>H</i> &minus;</span>
+              <span class="frac"><span class="num"><i>p</i><sub>1</sub></span><span class="den">&gamma;</span></span>
+            </div>
+            <div class="formula-note">Rise of imaginary free surface from vertex to rim</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">4. Rotating Paraboloid Speed</div>
+            <div class="math-line formula-center">
+              <span><i>h</i> =</span>
+              <span class="frac"><span class="num">&omega;<sup>2</sup><i>r</i><sup>2</sup></span><span class="den">2<i>g</i></span></span>
+              <span>&rArr; &omega; =</span>
+              <span class="frac">
+                <span class="num"><span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2<i>gh</i></span></span></span>
+                <span class="den"><i>r</i></span>
+              </span>
+            </div>
+            <div class="formula-note">Where <i>r</i> = <i>d</i> / 2 is the inner cylinder radius</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">5. Speed Conversion (rpm)</div>
+            <div class="math-line formula-center">
+              <span><i>N</i> = &omega; &times;</span>
+              <span class="paren-lg">(</span><span class="frac"><span class="num">30</span><span class="den">&pi;</span></span><span class="paren-lg">)</span>
+            </div>
+            <div class="formula-note">Converts angular velocity from rad/s to rev/min</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">6. Side-Wall Pressure Force</div>
+            <div class="math-line formula-center">
+              <span><i>F</i> = &gamma; &middot; <i class="overbar">h</i> &middot; <i>A</i></span>
+              <span class="math-sep">|</span>
+              <span><i class="overbar">h</i> = <i>h</i><sub>2</sub> &minus;</span>
+              <span class="frac"><span class="num"><i>H</i></span><span class="den">2</span></span>
+            </div>
+            <div class="formula-note">Lateral area <i>A</i> = 2&pi;<i>rH</i> (integrated radial force)</div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="p29-status-banner">
+          <span id="p29-status-text">&#10003; VALID ROTATING STATE &mdash; h = 109.75 m &ge; 0 &bull; p&#x2082; &ge; p_static</span>
+          <span id="p29-status-extra">F = 22.36 MN</span>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP SOLUTION (Detailed Stacked Fractions) -->
+      <div class="section-block">
+        <div class="section-label">
+          <span>Step-by-Step Hydraulic Analysis</span>
+          <span class="sub">Formula &rarr; Live Substitution &rarr; Result</span>
+        </div>
+        <ol class="steps-grid" id="p29-steps"></ol>
+      </div>
+
+      <!-- FINAL ANSWERS (Dark Navy & Gold Cards) -->
+      <div class="section-block">
+        <div class="section-label">
+          <span>Final Answers</span>
+          <span class="sub">Verified Engineering Summary</span>
+        </div>
+
+        <div class="final-grid">
+          <div class="result-box">
+            <span class="result-label">(a) Angular Speed (&omega; / <i>N</i>)</span>
+            <strong id="p29-out-omega" class="result-value">48.85 rad/s</strong>
+            <span id="p29-out-rpm" class="result-note">466.44 rpm</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">(b) Side Pressure Force (<i>F</i>)</span>
+            <strong id="p29-out-F" class="result-value">2.28 &times; 10&#x2076; kg</strong>
+            <span id="p29-out-F-sub" class="result-note">2,280,019 kgf (22.36 MN)</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">Paraboloid Rise (<i>h</i>)</span>
+            <strong id="p29-out-h" class="result-value">109.75 m</strong>
+            <span id="p29-out-h-sub" class="result-note">p<sub>1</sub>/&gamma; = 62.50 m &bull; h<sub>2</sub> = 175.00 m</span>
+          </div>
+
+          <div class="result-box">
+            <span class="result-label">Centroid Head (<i class="overbar">h</i>)</span>
+            <strong id="p29-out-hbar" class="result-value">173.625 m</strong>
+            <span id="p29-out-hbar-sub" class="result-note">Area A = 16.415 m&sup2;</span>
+          </div>
+        </div>
+
+        <div class="final-answers-box">
+          <div class="table-scroll">
+            <table class="final-table">
+              <thead>
+                <tr>
+                  <th>Quantity</th>
+                  <th>Symbol</th>
+                  <th>Computed Value</th>
+                  <th>Equivalent / Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cylinder Radius</td>
+                  <td><i>r</i> = <i>d</i> / 2</td>
+                  <td class="val-cell" id="p29-fin-r">0.950 m</td>
+                  <td class="val-cell" id="p29-fin-d-alt">d = 1.90 m</td>
+                </tr>
+                <tr>
+                  <td>Unit Weight of Fluid</td>
+                  <td>&gamma;</td>
+                  <td class="val-cell" id="p29-fin-gamma">800 kg/m&sup3;</td>
+                  <td class="val-cell" id="p29-fin-gamma-alt">0.00080 kg/cm&sup3;</td>
+                </tr>
+                <tr>
+                  <td>Top Pressure Head (Center)</td>
+                  <td><i>p</i><sub>1</sub> / &gamma;</td>
+                  <td class="val-cell" id="p29-fin-h1">62.50 m</td>
+                  <td class="val-cell" id="p29-fin-h1-alt">6,250 cm</td>
+                </tr>
+                <tr>
+                  <td>Bottom Pressure Head (Rim)</td>
+                  <td><i>h</i><sub>2</sub> = <i>p</i><sub>2</sub> / &gamma;</td>
+                  <td class="val-cell" id="p29-fin-h2">175.00 m</td>
+                  <td class="val-cell" id="p29-fin-h2-alt">17,500 cm</td>
+                </tr>
+                <tr>
+                  <td>Paraboloid Height</td>
+                  <td><i>h</i></td>
+                  <td class="val-cell" id="p29-fin-h">109.75 m</td>
+                  <td class="val-cell" id="p29-fin-h-alt">h<sub>2</sub> &minus; H &minus; p<sub>1</sub>/&gamma;</td>
+                </tr>
+                <tr class="main-row">
+                  <td>Angular Speed in rad/s (Final Answer a)</td>
+                  <td>&omega;</td>
+                  <td class="val-cell" id="p29-fin-omega-row">48.85 rad/s</td>
+                  <td class="val-cell" id="p29-fin-omega-alt">48.8459 rad/s (unrounded)</td>
+                </tr>
+                <tr class="main-row">
+                  <td>Angular Speed in rpm (Final Answer a)</td>
+                  <td><i>N</i></td>
+                  <td class="val-cell" id="p29-fin-rpm-row">466.44 rpm</td>
+                  <td class="val-cell" id="p29-fin-rpm-alt">&omega; &times; (30 / &pi;)</td>
+                </tr>
+                <tr>
+                  <td>Top Wall Pressure (Rim)</td>
+                  <td><i>p</i><sub>1</sub> + &gamma;<i>h</i></td>
+                  <td class="val-cell" id="p29-fin-ptopwall">13.78 kg/cm&sup2;</td>
+                  <td class="val-cell" id="p29-fin-ptopwall-alt">Head = 172.25 m</td>
+                </tr>
+                <tr>
+                  <td>Cylinder Circumference</td>
+                  <td><i>C</i> = 2&pi;<i>r</i></td>
+                  <td class="val-cell" id="p29-fin-C">5.969 m</td>
+                  <td class="val-cell" id="p29-fin-C-alt">2&pi;(0.950 m)</td>
+                </tr>
+                <tr>
+                  <td>Lateral Side Surface Area</td>
+                  <td><i>A</i> = 2&pi;<i>rH</i></td>
+                  <td class="val-cell" id="p29-fin-A">16.415 m&sup2;</td>
+                  <td class="val-cell" id="p29-fin-A-alt">Unrolled rectangle C &times; H</td>
+                </tr>
+                <tr>
+                  <td>Centroid Depth Below Imaginary L.S.</td>
+                  <td><i class="overbar">h</i></td>
+                  <td class="val-cell" id="p29-fin-hbar">173.625 m</td>
+                  <td class="val-cell" id="p29-fin-hbar-alt">h<sub>2</sub> &minus; H/2</td>
+                </tr>
+                <tr class="main-row">
+                  <td>Side Pressure Force in kg (Final Answer b)</td>
+                  <td><i>F</i></td>
+                  <td class="val-cell" id="p29-fin-F-row">2.28 &times; 10&#x2076; kg</td>
+                  <td class="val-cell" id="p29-fin-F-exact">2,280,019 kgf</td>
+                </tr>
+                <tr>
+                  <td>SI Force Equivalent (MN)</td>
+                  <td><i>F</i><sub>SI</sub></td>
+                  <td class="val-cell" id="p29-fin-F-MN">22.36 MN</td>
+                  <td class="val-cell">1 kgf = 9.80665 N</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounding-note">
+            <p><strong>Precision Note:</strong> Full unrounded double-precision values are carried through all intermediate steps. For the default Problem 4-15 inputs, &omega; = 48.8459&hellip; rad/s converts directly to 466.44 rpm (the printed CE Board solution writes truncated 48.84 rad/sec while retaining full precision to obtain 466.44 rpm, and reports <i>F</i> = 2.28 &times; 10&#x2076; kg).</p>
+            <p><strong>Unit Convention:</strong> Consistent with classic CE Board metric gravitational units, &gamma; denotes unit weight (800 kgf/m&sup3;) and force <i>F</i> is reported in kg (kilogram-force, kgf, where 1 kgf = 9.80665 N). The total force <i>F</i> = &gamma;<i class="overbar">h</i><i>A</i> represents the integrated radial (normal) hoop pressure force around the full perimeter 2&pi;<i>r</i>, not the net vector sum (which is zero due to axisymmetry).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="section-block">
+        <div class="bottom-nav-box">
+          <a href="3105-principles-of-hydraulics-p28-calaque.html" class="nav-btn">&larr; Back to Problem 28</a>
+          <a href="index.html#hydraulics" class="nav-btn">Back to Hydraulics Folder</a>
+          <a href="3105-multiple-reservoir-p30-calaque.html" class="nav-btn primary">Proceed to Problem 30 &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-bar">
+      CE 3105 Hydraulics &bull; Problem 29 (CE Board Nov 1993 &mdash; Prob. 4-15) &bull; Standalone Interactive Solver
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULTS = {
+        d: 1.90,
+        H: 2.75,
+        sg: 0.80,
+        p1: 5.0,
+        p2: 14.0,
+        g: 9.81
+      };
+      const KGF_TO_N = 9.80665;
+
+      // Inputs & Sliders
+      const elD = document.getElementById("p29-d");
+      const elH = document.getElementById("p29-H");
+      const elSg = document.getElementById("p29-sg");
+      const elP1 = document.getElementById("p29-p1");
+      const elP2 = document.getElementById("p29-p2");
+      const elG = document.getElementById("p29-g");
+
+      const slD = document.getElementById("p29-d-slider");
+      const slH = document.getElementById("p29-H-slider");
+      const slSg = document.getElementById("p29-sg-slider");
+      const slP1 = document.getElementById("p29-p1-slider");
+      const slP2 = document.getElementById("p29-p2-slider");
+      const slG = document.getElementById("p29-g-slider");
+
+      // Statement & Hints
+      const stmtD = document.getElementById("p29-stmt-d");
+      const stmtH = document.getElementById("p29-stmt-H");
+      const stmtFluid = document.getElementById("p29-stmt-fluid");
+      const stmtFluid2 = document.getElementById("p29-stmt-fluid2");
+      const stmtSg = document.getElementById("p29-stmt-sg");
+      const stmtP1 = document.getElementById("p29-stmt-p1");
+      const stmtP2 = document.getElementById("p29-stmt-p2");
+
+      const hintD = document.getElementById("p29-hint-d");
+      const hintH = document.getElementById("p29-hint-H");
+      const hintSg = document.getElementById("p29-hint-sg");
+      const hintP1 = document.getElementById("p29-hint-p1");
+      const hintP2 = document.getElementById("p29-hint-p2");
+      const hintG = document.getElementById("p29-hint-g");
+
+      // Final Navy Cards
+      const outOmega = document.getElementById("p29-out-omega");
+      const outRpm = document.getElementById("p29-out-rpm");
+      const outF = document.getElementById("p29-out-F");
+      const outFSub = document.getElementById("p29-out-F-sub");
+      const outH = document.getElementById("p29-out-h");
+      const outHSub = document.getElementById("p29-out-h-sub");
+      const outHbar = document.getElementById("p29-out-hbar");
+      const outHbarSub = document.getElementById("p29-out-hbar-sub");
+
+      // Status, Error, Steps, SVG
+      const elError = document.getElementById("p29-error");
+      const elBanner = document.getElementById("p29-status-banner");
+      const elStatusText = document.getElementById("p29-status-text");
+      const elStatusExtra = document.getElementById("p29-status-extra");
+      const elSteps = document.getElementById("p29-steps");
+      const elReset = document.getElementById("p29-reset-btn");
+      const svgLayer = document.getElementById("p29-svg-layer");
+
+      // Final Table Cells
+      const finR = document.getElementById("p29-fin-r");
+      const finDAlt = document.getElementById("p29-fin-d-alt");
+      const finGamma = document.getElementById("p29-fin-gamma");
+      const finGammaAlt = document.getElementById("p29-fin-gamma-alt");
+      const finH1 = document.getElementById("p29-fin-h1");
+      const finH1Alt = document.getElementById("p29-fin-h1-alt");
+      const finH2 = document.getElementById("p29-fin-h2");
+      const finH2Alt = document.getElementById("p29-fin-h2-alt");
+      const finH = document.getElementById("p29-fin-h");
+      const finHAlt = document.getElementById("p29-fin-h-alt");
+      const finOmegaRow = document.getElementById("p29-fin-omega-row");
+      const finOmegaAlt = document.getElementById("p29-fin-omega-alt");
+      const finRpmRow = document.getElementById("p29-fin-rpm-row");
+      const finRpmAlt = document.getElementById("p29-fin-rpm-alt");
+      const finPTopWall = document.getElementById("p29-fin-ptopwall");
+      const finPTopWallAlt = document.getElementById("p29-fin-ptopwall-alt");
+      const finC = document.getElementById("p29-fin-C");
+      const finCAlt = document.getElementById("p29-fin-C-alt");
+      const finA = document.getElementById("p29-fin-A");
+      const finAAlt = document.getElementById("p29-fin-A-alt");
+      const finHbar = document.getElementById("p29-fin-hbar");
+      const finHbarAlt = document.getElementById("p29-fin-hbar-alt");
+      const finFRow = document.getElementById("p29-fin-F-row");
+      const finFExact = document.getElementById("p29-fin-F-exact");
+      const finFMN = document.getElementById("p29-fin-F-MN");
+
+      // Pure HTML/CSS Stacked Fraction & Square Root Helpers
+      function frac(num, den) {
+        return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+      }
+
+      function sqrtHtml(inner) {
+        return `<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">${inner}</span></span>`;
+      }
+
+      function fmt(num, dec) {
+        return num.toLocaleString("en-US", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function formatSci(val) {
+        if (!Number.isFinite(val)) return "—";
+        if (val === 0) return "0.00";
+        const exp = Math.floor(Math.log10(Math.abs(val)));
+        const mant = val / Math.pow(10, exp);
+        const supMap = {
+          "-": "\u207b", "0": "\u2070", "1": "\u00b9", "2": "\u00b2", "3": "\u00b3",
+          "4": "\u2074", "5": "\u2075", "6": "\u2076", "7": "\u2077", "8": "\u2078", "9": "\u2079"
+        };
+        const supExp = String(exp).split("").map((ch) => supMap[ch] || ch).join("");
+        return `${mant.toFixed(2)} \u00d7 10${supExp}`;
+      }
+
+      function parseNum(el) {
+        const s = el.value.trim();
+        if (s === "") return NaN;
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function syncSlider(slider, val) {
+        if (!Number.isFinite(val)) return;
+        const min = Number(slider.min);
+        const max = Number(slider.max);
+        slider.value = Math.min(max, Math.max(min, val));
+      }
+
+      function detectFluid(sg) {
+        if (Math.abs(sg - 0.80) < 0.015) return { label: "Oil", lower: "oil", isOil: true };
+        if (Math.abs(sg - 1.00) < 0.01) return { label: "Water", lower: "water", isOil: false };
+        if (Math.abs(sg - 0.82) < 0.015) return { label: "Kerosene", lower: "kerosene", isOil: true };
+        if (Math.abs(sg - 1.26) < 0.02) return { label: "Glycerin", lower: "glycerin", isOil: false };
+        return { label: "Fluid", lower: "fluid", isOil: sg < 0.95 };
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderSVG(state) {
+        const {
+          valid, reason, d, H, r, sg, fluidLabel, isOil,
+          h1, h2, h, omega, rpm, C, hbar
+        } = state;
+
+        const yILS = 54;
+        const yBot = 334;
+        const cylH = Math.max(108, Math.min(156, 108 + (Number.isFinite(H) ? (H - 1) * 8.5 : 15)));
+        const yCylTop = yBot - cylH;
+        const yCentroid = yBot - cylH / 2;
+
+        const cxLeft = 158;
+        const devW = Math.max(118, Math.min(182, 118 + (Number.isFinite(C) ? (C - 3) * 10 : 30)));
+        const xDevL = cxLeft - devW / 2;
+        const xDevR = cxLeft + devW / 2;
+
+        const cxRight = 456;
+        const cylW = Math.max(96, Math.min(144, 96 + (Number.isFinite(d) ? (d - 0.8) * 16 : 24)));
+        const xCylL = cxRight - cylW / 2;
+        const xCylR = cxRight + cylW / 2;
+
+        const availHead = yCylTop - yILS;
+        let yVertex = yCylTop - Math.round(availHead * 0.38);
+        if (valid && h2 > 0) {
+          const p1Share = Math.min(0.62, Math.max(0.18, h1 / (h1 + h || 1)));
+          if (h1 <= 1e-6) {
+            yVertex = yCylTop;
+          } else if (h <= 1e-6) {
+            yVertex = yILS;
+          } else {
+            yVertex = yCylTop - Math.round(availHead * p1Share);
+          }
+        }
+
+        const yCtrl = 2 * yVertex - yILS;
+        const cylFill = isOil ? "url(#p29-oil-grad)" : "url(#p29-water-grad)";
+        const fluidText = Number.isFinite(sg) ? `${fluidLabel} (s = ${fmt(sg, 2)})` : fluidLabel;
+
+        const drawBreak = (x, y) =>
+          `<path d="M ${(x - 5).toFixed(1)},${(y - 3).toFixed(1)} L ${(x + 5).toFixed(1)},${(y - 1).toFixed(1)} L ${(x - 5).toFixed(1)},${(y + 1).toFixed(1)} L ${(x + 5).toFixed(1)},${(y + 3).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="4" />` +
+          `<path d="M ${(x - 5).toFixed(1)},${(y - 3).toFixed(1)} L ${(x + 5).toFixed(1)},${(y - 1).toFixed(1)} L ${(x - 5).toFixed(1)},${(y + 1).toFixed(1)} L ${(x + 5).toFixed(1)},${(y + 3).toFixed(1)}" fill="none" stroke="#64748b" stroke-width="1.2" />`;
+
+        const hbarLabel = valid ? `h\u0304 = ${fmt(hbar, 3)} m` : "h\u0304 = \u2014";
+        const cLabel = Number.isFinite(r) && Number.isFinite(C)
+          ? `2\u03c0(${fmt(r, 2)}) = ${fmt(C, 3)} m`
+          : "C = 2\u03c0r";
+        const HLabel = Number.isFinite(H) ? `${fmt(H, 2)} m` : "H";
+        const rLabel = Number.isFinite(r) ? `r = ${fmt(r, 2)} m` : "r";
+
+        const xDimP1 = xCylR + 30;
+        const xDimH2 = xCylR + 94;
+        const yRot = Math.max(yILS + 20, Math.min(yVertex - 18, yILS + 32));
+
+        let pressureCue = "";
+        if (valid && h2 > 0) {
+          const topWallHead = h1 + h;
+          const topRatio = Math.max(0.25, Math.min(1, topWallHead / h2));
+          const maxBar = 24;
+          const wTop = topRatio * maxBar;
+          const wBot = maxBar;
+          pressureCue = `
+            <polygon points="${(xCylR - wTop).toFixed(1)},${yCylTop} ${xCylR},${yCylTop} ${xCylR},${yBot} ${(xCylR - wBot).toFixed(1)},${yBot}"
+                     fill="#1e56a0" fill-opacity="0.12" stroke="#1e56a0" stroke-width="1" stroke-dasharray="3,2" />
+            <line x1="${(xCylR - wTop).toFixed(1)}" y1="${(yCylTop + 14).toFixed(1)}" x2="${(xCylR - 2).toFixed(1)}" y2="${(yCylTop + 14).toFixed(1)}" stroke="#1e56a0" stroke-width="1.1" marker-end="url(#p29-blue-end)" />
+            <line x1="${(xCylR - wBot).toFixed(1)}" y1="${(yBot - 14).toFixed(1)}" x2="${(xCylR - 2).toFixed(1)}" y2="${(yBot - 14).toFixed(1)}" stroke="#1e56a0" stroke-width="1.1" marker-end="url(#p29-blue-end)" />
+          `;
+        }
+
+        let rightDynamic = "";
+        if (valid) {
+          rightDynamic = `
+            <line x1="${xCylL}" y1="${yILS}" x2="${xCylL}" y2="${yCylTop}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" />
+            <line x1="${xCylR}" y1="${yILS}" x2="${xCylR}" y2="${yCylTop}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" />
+
+            ${h > 1e-6
+              ? `<path d="M ${xCylL},${yILS} Q ${cxRight},${yCtrl.toFixed(1)} ${xCylR},${yILS}" fill="none" stroke="#0a192f" stroke-width="1.9" stroke-dasharray="5,3" />`
+              : `<line x1="${xCylL}" y1="${yILS}" x2="${xCylR}" y2="${yILS}" stroke="#0a192f" stroke-width="1.9" stroke-dasharray="5,3" />`
+            }
+
+            <path d="M ${(cxRight - 22).toFixed(1)},${(yRot - 6).toFixed(1)} C ${(cxRight - 36).toFixed(1)},${(yRot + 6).toFixed(1)} ${(cxRight + 36).toFixed(1)},${(yRot + 6).toFixed(1)} ${(cxRight + 22).toFixed(1)},${(yRot - 6).toFixed(1)}"
+                  fill="none" stroke="#1e56a0" stroke-width="2" marker-end="url(#p29-rot-end)" />
+            <rect x="${(cxRight + 30).toFixed(1)}" y="${(yRot - 14).toFixed(1)}" width="112" height="26" rx="4" fill="#ffffff" fill-opacity="0.92" />
+            <text x="${(cxRight + 34).toFixed(1)}" y="${(yRot - 2).toFixed(1)}" font-size="9.8" font-weight="800" fill="#1e56a0">&omega; = ${fmt(omega, 2)} rad/s</text>
+            <text x="${(cxRight + 34).toFixed(1)}" y="${(yRot + 9).toFixed(1)}" font-size="8.6" font-weight="600" fill="#64748b">(${fmt(rpm, 2)} rpm)</text>
+
+            <line x1="${cxRight}" y1="39" x2="${xCylR - 2}" y2="39" stroke="#0a192f" stroke-width="1.2" marker-start="url(#p29-arr-start)" marker-end="url(#p29-arr-end)" />
+            <rect x="${((cxRight + xCylR) / 2 - 30).toFixed(1)}" y="24" width="60" height="14" rx="2" fill="#ffffff" />
+            <text x="${((cxRight + xCylR) / 2).toFixed(1)}" y="34" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0a192f">${escapeHtml(rLabel)}</text>
+
+            <line x1="${xCylR + 3}" y1="${yVertex}" x2="${xDimP1 + 6}" y2="${yVertex}" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line x1="${xCylR + 3}" y1="${yCylTop}" x2="${xDimP1 + 6}" y2="${yCylTop}" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            ${yCylTop - yVertex >= 10
+              ? `<line x1="${xDimP1}" y1="${yVertex + 2}" x2="${xDimP1}" y2="${yCylTop - 2}" stroke="#0a192f" stroke-width="1.2" marker-start="url(#p29-arr-start)" marker-end="url(#p29-arr-end)" />
+                 ${yCylTop - yVertex >= 28 ? drawBreak(xDimP1, (yVertex + yCylTop) / 2) : ""}`
+              : ""
+            }
+            <rect x="${xDimP1 + 6}" y="${((yVertex + yCylTop) / 2 - 8).toFixed(1)}" width="58" height="16" rx="2" fill="#ffffff" />
+            <text x="${xDimP1 + 9}" y="${((yVertex + yCylTop) / 2 + 3).toFixed(1)}" font-size="9" font-weight="700" fill="#0a192f">p&#x2081;/&gamma; = ${fmt(h1, 1)}</text>
+
+            ${yVertex - yILS >= 10
+              ? `<line x1="${xDimP1}" y1="${yILS + 2}" x2="${xDimP1}" y2="${yVertex - 2}" stroke="#1e56a0" stroke-width="1.3" marker-start="url(#p29-blue-start)" marker-end="url(#p29-blue-end)" />
+                 ${yVertex - yILS >= 32 ? drawBreak(xDimP1, (yILS + yVertex) / 2) : ""}`
+              : ""
+            }
+            <rect x="${xDimP1 + 6}" y="${((yILS + yVertex) / 2 - 8).toFixed(1)}" width="58" height="16" rx="2" fill="#ffffff" />
+            <text x="${xDimP1 + 9}" y="${((yILS + yVertex) / 2 + 3).toFixed(1)}" font-size="9.2" font-weight="800" fill="#1e56a0">h = ${fmt(h, 1)}</text>
+
+            <line x1="${xCylR + 3}" y1="${yBot}" x2="${xDimH2 + 6}" y2="${yBot}" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line x1="${xDimP1}" y1="${yCylTop + 2}" x2="${xDimP1}" y2="${yBot - 2}" stroke="#0a192f" stroke-width="1.2" marker-start="url(#p29-arr-start)" marker-end="url(#p29-arr-end)" />
+            <rect x="${xDimP1 + 6}" y="${(yCentroid - 8).toFixed(1)}" width="52" height="16" rx="2" fill="#ffffff" />
+            <text x="${xDimP1 + 9}" y="${(yCentroid + 3).toFixed(1)}" font-size="9.3" font-weight="700" fill="#0a192f">${escapeHtml(HLabel)}</text>
+
+            <line x1="${xDimH2}" y1="${yILS + 2}" x2="${xDimH2}" y2="${yBot - 2}" stroke="#1e56a0" stroke-width="1.6" marker-start="url(#p29-blue-start)" marker-end="url(#p29-blue-end)" />
+            ${drawBreak(xDimH2, yCylTop)}
+            <text x="${xDimH2 + 12}" y="${((yILS + yBot) / 2).toFixed(1)}" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1e56a0" transform="rotate(-90 ${xDimH2 + 12} ${((yILS + yBot) / 2).toFixed(1)})">h&#x2082; = p&#x2082;/&gamma; = ${fmt(h2, 2)} m</text>
+          `;
+        } else {
+          rightDynamic = `
+            <line x1="${xCylL}" y1="${yILS}" x2="${xCylL}" y2="${yCylTop}" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
+            <line x1="${xCylR}" y1="${yILS}" x2="${xCylR}" y2="${yCylTop}" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
+            <rect x="${cxRight - 102}" y="102" width="204" height="58" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6" />
+            <text x="${cxRight}" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Invalid state: h &lt; 0</text>
+            <text x="${cxRight}" y="145" text-anchor="middle" font-size="9.2" font-weight="600" fill="#7f1d1d">${escapeHtml(reason || "Adjust inputs to satisfy p\u2082 \u2265 p\u2081 + \u03b3H")}</text>
+          `;
+        }
+
+        svgLayer.innerHTML = `
+          <line x1="302" y1="14" x2="302" y2="380" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="5,5" />
+
+          <line x1="38" y1="${yILS}" x2="${xDimH2 + 8}" y2="${yILS}" stroke="#0a192f" stroke-width="1.2" stroke-dasharray="7,3,2,3" />
+          <rect x="44" y="${yILS - 18}" width="112" height="15" rx="3" fill="#ffffff" />
+          <text x="48" y="${yILS - 6}" font-size="10.2" font-weight="800" fill="#0a192f">Imaginary L.S.</text>
+
+          <rect x="${xDevL}" y="${yCylTop}" width="${devW}" height="${cylH}" fill="url(#p29-hatch)" stroke="#0a192f" stroke-width="2" />
+
+          <line x1="${cxLeft}" y1="${yILS + 2}" x2="${cxLeft}" y2="${yCentroid - 6}" stroke="#1e56a0" stroke-width="1.5" marker-start="url(#p29-blue-start)" />
+          ${drawBreak(cxLeft, (yILS + yCylTop) / 2)}
+          <rect x="${cxLeft - 42}" y="${((yILS + yCylTop) / 2 - 22).toFixed(1)}" width="84" height="18" rx="3" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+          <text x="${cxLeft}" y="${((yILS + yCylTop) / 2 - 9.5).toFixed(1)}" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1e56a0">${escapeHtml(hbarLabel)}</text>
+          <circle cx="${cxLeft}" cy="${yCentroid}" r="4.5" fill="#ffffff" stroke="#1e56a0" stroke-width="2" />
+
+          <line x1="${xDevR + 4}" y1="${yCylTop}" x2="${xDevR + 28}" y2="${yCylTop}" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+          <line x1="${xDevR + 4}" y1="${yBot}" x2="${xDevR + 28}" y2="${yBot}" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+          <line x1="${xDevR + 20}" y1="${yCylTop + 2}" x2="${xDevR + 20}" y2="${yBot - 2}" stroke="#0a192f" stroke-width="1.2" marker-start="url(#p29-arr-start)" marker-end="url(#p29-arr-end)" />
+          <text x="${xDevR + 32}" y="${yCentroid}" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0a192f" transform="rotate(-90 ${xDevR + 32} ${yCentroid})">${escapeHtml(HLabel)}</text>
+
+          <line x1="${xDevL}" y1="${yBot + 3}" x2="${xDevL}" y2="${yBot + 24}" stroke="#64748b" stroke-width="1" />
+          <line x1="${xDevR}" y1="${yBot + 3}" x2="${xDevR}" y2="${yBot + 24}" stroke="#64748b" stroke-width="1" />
+          <line x1="${xDevL + 2}" y1="${yBot + 17}" x2="${xDevR - 2}" y2="${yBot + 17}" stroke="#0a192f" stroke-width="1.2" marker-start="url(#p29-arr-start)" marker-end="url(#p29-arr-end)" />
+          <rect x="${cxLeft - 56}" y="${yBot + 9}" width="112" height="15" rx="2" fill="#ffffff" />
+          <text x="${cxLeft}" y="${yBot + 20}" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0a192f">${escapeHtml(cLabel)}</text>
+
+          <text x="${cxLeft}" y="378" text-anchor="middle" font-size="11" font-weight="800" fill="#0a192f">Developed Side Wall Area (A = 2&pi;rH)</text>
+
+          <line x1="${cxRight}" y1="22" x2="${cxRight}" y2="${yBot + 20}" stroke="#475569" stroke-width="1.3" stroke-dasharray="10,4,2,4" />
+
+          <rect x="${xCylL}" y="${yCylTop}" width="${cylW}" height="${cylH}" fill="${cylFill}" stroke="#0a192f" stroke-width="2.2" />
+          ${pressureCue}
+
+          <text x="${cxRight}" y="${(yCentroid + 4).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0a192f">${escapeHtml(fluidText)}</text>
+
+          <circle cx="${cxRight}" cy="${yCylTop}" r="3.5" fill="#d97706" />
+          <text x="${cxRight + 7}" y="${yCylTop - 5}" font-size="10.5" font-weight="800" fill="#b45309">1</text>
+
+          <circle cx="${xCylR}" cy="${yBot}" r="3.5" fill="#d97706" />
+          <text x="${xCylR + 7}" y="${yBot + 14}" font-size="10.5" font-weight="800" fill="#b45309">2</text>
+
+          ${rightDynamic}
+
+          <text x="${cxRight}" y="378" text-anchor="middle" font-size="11" font-weight="800" fill="#0a192f">Rotating Closed Cylinder Section</text>
+        `;
+      }
+
+      function clearResultsInvalid(errors, reasonShort, svgState) {
+        elError.innerHTML =
+          "<strong>Validation Error:</strong><ul>" +
+          errors.map((e) => `<li>${e}</li>`).join("") +
+          "</ul>";
+        elError.classList.add("visible");
+
+        [
+          outOmega, outRpm, outF, outFSub, outH, outHSub, outHbar, outHbarSub,
+          finR, finDAlt, finGamma, finGammaAlt, finH1, finH1Alt, finH2, finH2Alt,
+          finH, finHAlt, finOmegaRow, finOmegaAlt, finRpmRow, finRpmAlt,
+          finPTopWall, finPTopWallAlt, finC, finCAlt, finA, finAAlt,
+          finHbar, finHbarAlt, finFRow, finFExact, finFMN
+        ].forEach((el) => {
+          el.textContent = "—";
+        });
+
+        elBanner.classList.add("invalid");
+        elStatusText.textContent = `⚠ INVALID INPUT STATE — ${reasonShort}`;
+        elStatusExtra.textContent = "Calculation paused";
+
+        elSteps.innerHTML = `
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Warning</span>
+              <span class="step-title">Waiting for Valid Physical Inputs</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line note">
+                Ensure <i>d</i>, <i>H</i>, <i>SG</i>, and <i>g</i> are positive, <i>p</i><sub>1</sub> &ge; 0, and <i>p</i><sub>2</sub> is at least the static bottom pressure <i>p</i><sub>1</sub> + &gamma;<i>H</i> so that paraboloid rise <i>h</i> &ge; 0.
+              </div>
+            </div>
+          </li>
+        `;
+
+        renderSVG({ ...svgState, valid: false, reason: reasonShort });
+      }
+
+      function solveP29() {
+        const d = parseNum(elD);
+        const H = parseNum(elH);
+        const sg = parseNum(elSg);
+        const p1 = parseNum(elP1);
+        const p2 = parseNum(elP2);
+        const g = parseNum(elG);
+
+        const fluid = detectFluid(Number.isFinite(sg) ? sg : 0.80);
+        const r = Number.isFinite(d) ? d / 2 : NaN;
+        const gamma_kg_m3 = Number.isFinite(sg) ? 1000 * sg : NaN;
+        const gamma_kg_cm3 = Number.isFinite(sg) ? gamma_kg_m3 / 1e6 : NaN;
+
+        stmtD.textContent = Number.isFinite(d) ? `${fmt(d, 2)} m` : "— m";
+        stmtH.textContent = Number.isFinite(H) ? `${fmt(H, 2)} m` : "— m";
+        stmtFluid.textContent = fluid.lower;
+        stmtFluid2.textContent = fluid.lower;
+        stmtSg.textContent = Number.isFinite(sg) ? fmt(sg, 2) : "—";
+        stmtP1.textContent = Number.isFinite(p1) ? `${fmt(p1, 1)} kg/cm²` : "— kg/cm²";
+        stmtP2.textContent = Number.isFinite(p2) ? `${fmt(p2, 1)} kg/cm²` : "— kg/cm²";
+
+        hintD.textContent = Number.isFinite(r) && r > 0 ? `r = ${fmt(r, 3)} m` : "r = — m";
+        hintH.textContent = Number.isFinite(H) && H > 0 ? `H/2 = ${fmt(H / 2, 3)} m` : "H/2 = — m";
+        hintSg.textContent = Number.isFinite(gamma_kg_m3) && sg > 0
+          ? `${fluid.label} (γ = ${fmt(gamma_kg_m3, 0)} kg/m³)`
+          : "—";
+        hintP1.textContent = Number.isFinite(p1) && Number.isFinite(gamma_kg_cm3) && gamma_kg_cm3 > 0
+          ? `p₁/γ = ${fmt((p1 / gamma_kg_cm3) / 100, 2)} m`
+          : "p₁/γ = — m";
+        hintP2.textContent = Number.isFinite(p2) && Number.isFinite(gamma_kg_cm3) && gamma_kg_cm3 > 0
+          ? `p₂/γ = ${fmt((p2 / gamma_kg_cm3) / 100, 2)} m`
+          : "p₂/γ = — m";
+        hintG.textContent = Math.abs(g - 9.81) < 0.0005
+          ? "Standard metric"
+          : (Math.abs(g - 9.80665) < 0.0001 ? "Exact std. gravity" : "Custom gravity");
+
+        const errors = [];
+        if (!Number.isFinite(d) || d <= 0) errors.push("Cylinder diameter (d) must be a positive number greater than 0 m.");
+        if (!Number.isFinite(H) || H <= 0) errors.push("Cylinder height (H) must be a positive number greater than 0 m.");
+        if (!Number.isFinite(sg) || sg <= 0) errors.push("Specific gravity (SG) must be a positive number greater than 0.");
+        if (!Number.isFinite(p1) || p1 < 0) errors.push("Top center pressure (p₁) must be 0 or greater (no negative gauge cavitation).");
+        if (!Number.isFinite(p2) || p2 < 0) errors.push("Maximum bottom pressure (p₂) must be 0 or greater.");
+        if (!Number.isFinite(g) || g <= 0) errors.push("Gravity acceleration (g) must be a positive number.");
+
+        const C = Number.isFinite(r) ? 2 * Math.PI * r : NaN;
+        if (errors.length > 0) {
+          clearResultsInvalid(errors, "Check positive numeric constraints.", {
+            d, H, r, sg, fluidLabel: fluid.label, isOil: fluid.isOil, C
+          });
+          return;
+        }
+
+        const pStatic = p1 + gamma_kg_cm3 * H * 100;
+        const h1_cm = p1 / gamma_kg_cm3;
+        const h1 = h1_cm / 100;
+        const h2_cm = p2 / gamma_kg_cm3;
+        const h2 = h2_cm / 100;
+        const hRaw = h2 - H - h1;
+
+        if (hRaw < -1e-9) {
+          clearResultsInvalid(
+            [
+              `Maximum bottom pressure (p₂ = ${fmt(p2, 2)} kg/cm²) is below the required static bottom pressure (p_static = p₁ + γH = ${fmt(pStatic, 2)} kg/cm²).`,
+              `This yields a negative paraboloid rise (h = ${fmt(hRaw, 2)} m < 0). Increase p₂ to at least ${fmt(pStatic, 2)} kg/cm², decrease p₁, decrease H, or reduce SG.`
+            ],
+            `p₂ must be ≥ ${fmt(pStatic, 2)} kg/cm²`,
+            { d, H, r, sg, fluidLabel: fluid.label, isOil: fluid.isOil, C }
+          );
+          return;
+        }
+
+        const h = Math.abs(hRaw) <= 1e-9 ? 0 : hRaw;
+        const omegaSq = (2 * g * h) / (r * r);
+        const omega = Math.sqrt(Math.max(0, omegaSq));
+        const rpm = omega * (30 / Math.PI);
+
+        const hbar = h2 - H / 2;
+        const A = C * H;
+        const F_kg = gamma_kg_m3 * hbar * A;
+        const F_MN = (F_kg * KGF_TO_N) / 1e6;
+        const topWallHead = h1 + h;
+        const pTopWall = topWallHead * 100 * gamma_kg_cm3;
+
+        elError.classList.remove("visible");
+        elError.innerHTML = "";
+
+        // Final Navy Cards
+        outOmega.textContent = `${fmt(omega, 2)} rad/s`;
+        outRpm.textContent = `${fmt(rpm, 2)} rpm`;
+        outF.textContent = `${formatSci(F_kg)} kg`;
+        outFSub.textContent = `${fmt(Math.round(F_kg), 0)} kgf (${fmt(F_MN, 2)} MN)`;
+        outH.textContent = `${fmt(h, 2)} m`;
+        outHSub.textContent = `p₁/γ = ${fmt(h1, 2)} m • h₂ = ${fmt(h2, 2)} m`;
+        outHbar.textContent = `${fmt(hbar, 3)} m`;
+        outHbarSub.textContent = `Area A = ${fmt(A, 3)} m²`;
+
+        // Status Banner
+        elBanner.classList.remove("invalid");
+        elStatusText.textContent =
+          `✓ VALID ROTATING STATE — h = ${fmt(h, 2)} m ≥ 0 • p₂ (${fmt(p2, 2)} kg/cm²) ≥ p_static (${fmt(pStatic, 2)} kg/cm²) • p₁ ≥ 0 (no cavitation)`;
+        elStatusExtra.textContent = `F = ${fmt(F_MN, 2)} MN`;
+
+        // Summary Table
+        finR.textContent = `${fmt(r, 3)} m`;
+        finDAlt.textContent = `d = ${fmt(d, 2)} m`;
+        finGamma.textContent = `${fmt(gamma_kg_m3, 0)} kg/m³`;
+        finGammaAlt.textContent = `${fmt(gamma_kg_cm3, 5)} kg/cm³`;
+        finH1.textContent = `${fmt(h1, 2)} m`;
+        finH1Alt.textContent = `${fmt(h1_cm, 0)} cm`;
+        finH2.textContent = `${fmt(h2, 2)} m`;
+        finH2Alt.textContent = `${fmt(h2_cm, 0)} cm`;
+        finH.textContent = `${fmt(h, 2)} m`;
+        finHAlt.textContent = "h₂ − H − p₁/γ";
+        finOmegaRow.textContent = `${fmt(omega, 2)} rad/s`;
+        finOmegaAlt.textContent = `${fmt(omega, 4)} rad/s (unrounded)`;
+        finRpmRow.textContent = `${fmt(rpm, 2)} rpm`;
+        finRpmAlt.textContent = "ω × (30 / π)";
+        finPTopWall.textContent = `${fmt(pTopWall, 2)} kg/cm²`;
+        finPTopWallAlt.textContent = `Head = ${fmt(topWallHead, 2)} m`;
+        finC.textContent = `${fmt(C, 3)} m`;
+        finCAlt.textContent = `2π(${fmt(r, 3)} m)`;
+        finA.textContent = `${fmt(A, 3)} m²`;
+        finAAlt.textContent = "Unrolled rectangle C × H";
+        finHbar.textContent = `${fmt(hbar, 3)} m`;
+        finHbarAlt.textContent = "h₂ − H/2";
+        finFRow.textContent = `${formatSci(F_kg)} kg`;
+        finFExact.textContent = `${fmt(Math.round(F_kg), 0)} kgf`;
+        finFMN.textContent = `${fmt(F_MN, 2)} MN`;
+
+        // Live Detailed 7-Step Solution (100% Pure HTML/CSS Stacked Fractions)
+        const gammaCmStr = fmt(gamma_kg_cm3, 5).replace(/0+$/, "").replace(/\.$/, "");
+        const gammaMStr = fmt(gamma_kg_m3, 0);
+        const sgStr = fmt(sg, 2);
+        const dStr = fmt(d, 2);
+        const rStr = fmt(r, 3);
+        const hCylStr = fmt(H, 2);
+        const p1Str = fmt(p1, 2);
+        const p2Str = fmt(p2, 2);
+        const h1CmStr = fmt(h1_cm, 0);
+        const h2CmStr = fmt(h2_cm, 0);
+        const h1Str = fmt(h1, 2);
+        const h2Str = fmt(h2, 2);
+        const hStr = fmt(h, 2);
+        const hExactStr = fmt(h, 4);
+        const gStr = fmt(g, Math.abs(g - 9.81) < 0.0005 ? 2 : 5);
+        const num2ghStr = fmt(2 * g * h, 3);
+        const rSqStr = fmt(r * r, 4);
+        const omegaSqStr = fmt(omegaSq, 3);
+        const omegaStr = fmt(omega, 2);
+        const omegaExactStr = fmt(omega, 4);
+        const rpmStr = fmt(rpm, 2);
+        const rpmExactStr = fmt(rpm, 4);
+        const halfHStr = fmt(H / 2, 3);
+        const hbarStr = fmt(hbar, 3);
+        const cStr = fmt(C, 3);
+        const aStr = fmt(A, 3);
+        const aExactStr = fmt(A, 4);
+        const fExactStr = fmt(Math.round(F_kg), 0);
+        const fSciStr = formatSci(F_kg);
+        const fMNStr = fmt(F_MN, 2);
+
+        elSteps.innerHTML = `
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge">Step 1</span>
+              <span class="step-title">Compute Unit Weight of ${escapeHtml(fluid.label)} (&gamma;) and Inner Radius (<i>r</i>)</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line">
+                <span><i>r</i> =</span>
+                ${frac("<i>d</i>", "2")}
+                <span>=</span>
+                ${frac(`${dStr} m`, "2")}
+                <span>= <b>${rStr} m</b></span>
+                <span class="math-sep">|</span>
+                <span>&gamma; = <i>SG</i> &times; &gamma;<sub><i>w</i></sub> = ${sgStr} &times; 1,000 =</span>
+                <span class="math-res">${gammaMStr} kg/m<sup>3</sup></span>
+              </div>
+              <div class="math-line">
+                <span>&gamma;<sub>cm</sub> =</span>
+                ${frac(`${gammaMStr} kg/m<sup>3</sup>`, "10<sup>6</sup> cm<sup>3</sup>/m<sup>3</sup>")}
+                <span>= <b>${gammaCmStr} kg/cm<sup>3</sup></b></span>
+              </div>
+              <div class="math-line note">
+                Using metric gravitational unit weight of water &gamma;<sub>w</sub> = 1,000 kg/m<sup>3</sup> = 0.001 kg/cm<sup>3</sup>
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 2</span>
+              <span class="step-title">Compute Top &amp; Bottom Pressure Heads (<i>h</i><sub>1</sub> and <i>h</i><sub>2</sub>)</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line">
+                <span><i>h</i><sub>1</sub> =</span>
+                ${frac("<i>p</i><sub>1</sub>", "&gamma;")}
+                <span>=</span>
+                ${frac(`${p1Str} kg/cm<sup>2</sup>`, `${gammaCmStr} kg/cm<sup>3</sup>`)}
+                <span>= ${h1CmStr} cm =</span>
+                ${frac(`${h1CmStr} cm`, "100")}
+                <span>=</span>
+                <span class="math-res">${h1Str} m</span>
+              </div>
+              <div class="math-line">
+                <span><i>h</i><sub>2</sub> =</span>
+                ${frac("<i>p</i><sub>2</sub>", "&gamma;")}
+                <span>=</span>
+                ${frac(`${p2Str} kg/cm<sup>2</sup>`, `${gammaCmStr} kg/cm<sup>3</sup>`)}
+                <span>= ${h2CmStr} cm =</span>
+                ${frac(`${h2CmStr} cm`, "100")}
+                <span>=</span>
+                <span class="math-res">${h2Str} m</span>
+              </div>
+              <div class="math-line note">
+                Point 1 is at the top center (axis of rotation); Point 2 is at the bottom outer rim (maximum pressure)
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge">Step 3</span>
+              <span class="step-title">Solve for Paraboloid Height (<i>h</i>)</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line">
+                <span><i>h</i> = <i>h</i><sub>2</sub> &minus; <i>H</i> &minus;</span>
+                ${frac("<i>p</i><sub>1</sub>", "&gamma;")}
+                <span>= ${h2Str} &minus; ${hCylStr} &minus; ${h1Str} =</span>
+                <span class="math-res">${hStr} m</span>
+              </div>
+              <div class="math-line note">
+                Exact paraboloid rise from vertex to cylinder wall: <i>h</i> = ${hExactStr} m (static bottom pressure check: <i>p</i><sub>static</sub> = ${fmt(pStatic, 2)} kg/cm<sup>2</sup> &le; ${p2Str} kg/cm<sup>2</sup>)
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 4</span>
+              <span class="step-title">Solve for Angular Speed in rad/s (&omega;)</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line">
+                <span><i>h</i> =</span>
+                ${frac("&omega;<sup>2</sup><i>r</i><sup>2</sup>", "2<i>g</i>")}
+                <span>&rArr; &omega;<sup>2</sup> =</span>
+                ${frac("2<i>gh</i>", "<i>r</i><sup>2</sup>")}
+                <span>=</span>
+                ${frac(`2(${gStr})(${hStr})`, `(${rStr})<sup>2</sup>`)}
+                <span>=</span>
+                ${frac(num2ghStr, rSqStr)}
+                <span>= <b>${omegaSqStr} rad<sup>2</sup>/s<sup>2</sup></b></span>
+              </div>
+              <div class="math-line">
+                <span>&omega; =</span>
+                ${sqrtHtml(omegaSqStr)}
+                <span>= ${omegaExactStr} rad/s &asymp;</span>
+                <span class="math-res">${omegaStr} rad/s</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge">Step 5</span>
+              <span class="step-title">Convert Angular Speed to Revolutions per Minute (<i>N</i>) &mdash; Answer (a)</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line">
+                <span><i>N</i> = &omega; &times;</span>
+                ${frac("60", "2&pi;")}
+                <span>= &omega; &times;</span>
+                ${frac("30", "&pi;")}
+                <span>= (${omegaExactStr}) &times;</span>
+                ${frac("30", "&pi;")}
+                <span>= ${rpmExactStr} rpm &asymp;</span>
+                <span class="math-res">${rpmStr} rpm</span>
+              </div>
+              <div class="math-line note">
+                Final Answer (a): <b>&omega; = ${omegaStr} rad/s</b> or <b><i>N</i> = ${rpmStr} rpm</b>
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge step-badge--yellow">Step 6</span>
+              <span class="step-title">Compute Centroid Depth (<i class="overbar">h</i>) and Lateral Side Area (<i>A</i>)</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line">
+                <span><i class="overbar">h</i> = <i>h</i><sub>2</sub> &minus;</span>
+                ${frac("<i>H</i>", "2")}
+                <span>= ${h2Str} &minus;</span>
+                ${frac(hCylStr, "2")}
+                <span>= ${h2Str} &minus; ${halfHStr} =</span>
+                <span class="math-res">${hbarStr} m</span>
+              </div>
+              <div class="math-line">
+                <span><i>C</i> = 2&pi;<i>r</i> = 2&pi;(${rStr}) = ${cStr} m</span>
+                <span class="math-sep">|</span>
+                <span><i>A</i> = 2&pi;<i>rH</i> = (${cStr})(${hCylStr}) =</span>
+                <span class="math-res">${aStr} m<sup>2</sup></span>
+              </div>
+              <div class="math-line note">
+                Exact lateral wall area: <i>A</i> = ${aExactStr} m<sup>2</sup> (unrolled cylindrical wall of width <i>C</i> and height <i>H</i>)
+              </div>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head">
+              <span class="step-badge">Step 7</span>
+              <span class="step-title">Compute Total Pressure Force on Cylinder Side (<i>F</i>) &mdash; Answer (b)</span>
+            </div>
+            <div class="step-body">
+              <div class="math-line">
+                <span><i>F</i> = &gamma; &middot; <i class="overbar">h</i> &middot; <i>A</i> = (${gammaMStr})(${hbarStr})(${aExactStr}) = ${fExactStr} kgf &asymp;</span>
+                <span class="math-res">${fSciStr} kg</span>
+              </div>
+              <div class="math-line">
+                <span><i>F</i><sub>SI</sub> =</span>
+                ${frac(`${fExactStr} &times; 9.80665`, "10<sup>6</sup>")}
+                <span>= <b>${fMNStr} MN</b></span>
+              </div>
+              <div class="math-line note">
+                Final Answer (b): <b><i>F</i> = ${fSciStr} kg</b> (${fExactStr} kgf &bull; ${fMNStr} MN)
+              </div>
+            </div>
+          </li>
+        `;
+
+        renderSVG({
+          valid: true,
+          d, H, r, sg, fluidLabel: fluid.label, isOil: fluid.isOil,
+          h1, h2, h, omega, rpm, C, hbar
+        });
+      }
+
+      function bindPair(numEl, sliderEl) {
+        numEl.addEventListener("input", () => {
+          syncSlider(sliderEl, parseNum(numEl));
+          solveP29();
+        });
+        sliderEl.addEventListener("input", () => {
+          numEl.value = sliderEl.value;
+          solveP29();
+        });
+      }
+
+      bindPair(elD, slD);
+      bindPair(elH, slH);
+      bindPair(elSg, slSg);
+      bindPair(elP1, slP1);
+      bindPair(elP2, slP2);
+      bindPair(elG, slG);
+
+      document.querySelectorAll(".sg-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          elSg.value = btn.dataset.sg;
+          syncSlider(slSg, Number(btn.dataset.sg));
+          solveP29();
+        });
+      });
+
+      document.querySelectorAll(".g-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          elG.value = btn.dataset.g;
+          syncSlider(slG, Number(btn.dataset.g));
+          solveP29();
+        });
+      });
+
+      elReset.addEventListener("click", () => {
+        elD.value = DEFAULTS.d.toFixed(2); syncSlider(slD, DEFAULTS.d);
+        elH.value = DEFAULTS.H.toFixed(2); syncSlider(slH, DEFAULTS.H);
+        elSg.value = DEFAULTS.sg.toFixed(2); syncSlider(slSg, DEFAULTS.sg);
+        elP1.value = DEFAULTS.p1.toFixed(1); syncSlider(slP1, DEFAULTS.p1);
+        elP2.value = DEFAULTS.p2.toFixed(1); syncSlider(slP2, DEFAULTS.p2);
+        elG.value = DEFAULTS.g.toFixed(2); syncSlider(slG, DEFAULTS.g);
+        solveP29();
+      });
+
+      window.solveP29 = solveP29;
+      solveP29();
+    })();
+  </script>
+</body>
+</html>
