@@ -672,21 +672,15 @@
       overflow-x: auto;
     }
 
-    /* Final Dark Navy Result Cards */
+    /* Final Dark Navy Result Cards (Strictly 2 Requested Answers: a & b) */
     .final-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 860px) {
-      .final-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .final-grid {
         grid-template-columns: 1fr;
       }
@@ -698,13 +692,13 @@
       border: 1px solid #1e3a5f;
       border-bottom: 3px solid var(--gold);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 18px 22px;
       box-shadow: 0 6px 18px rgba(10, 25, 47, 0.14);
     }
 
     .result-label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #cbd5e1;
       margin-bottom: 6px;
@@ -712,7 +706,7 @@
 
     .result-value {
       display: block;
-      font-size: 1.46rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--gold);
       line-height: 1.25;
@@ -720,17 +714,26 @@
 
     .result-note {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: #e2e8f0;
       margin-top: 5px;
     }
 
-    /* Summary Table */
+    /* Supporting Breakdown Table */
     .final-answers-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 20px;
+    }
+
+    .table-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
 
     .table-scroll {
@@ -1120,11 +1123,11 @@
         <ol class="steps-grid" id="p29-steps"></ol>
       </div>
 
-      <!-- FINAL ANSWERS (Dark Navy & Gold Cards) -->
+      <!-- FINAL ANSWERS (Strictly 2 Dark Navy & Gold Cards: a & b) -->
       <div class="section-block">
         <div class="section-label">
           <span>Final Answers</span>
-          <span class="sub">Verified Engineering Summary</span>
+          <span class="sub">Answers to (a) and (b)</span>
         </div>
 
         <div class="final-grid">
@@ -1139,21 +1142,10 @@
             <strong id="p29-out-F" class="result-value">2.28 &times; 10&#x2076; kg</strong>
             <span id="p29-out-F-sub" class="result-note">2,280,019 kgf (22.36 MN)</span>
           </div>
-
-          <div class="result-box">
-            <span class="result-label">Paraboloid Rise (<i>h</i>)</span>
-            <strong id="p29-out-h" class="result-value">109.75 m</strong>
-            <span id="p29-out-h-sub" class="result-note">p<sub>1</sub>/&gamma; = 62.50 m &bull; h<sub>2</sub> = 175.00 m</span>
-          </div>
-
-          <div class="result-box">
-            <span class="result-label">Centroid Head (<i class="overbar">h</i>)</span>
-            <strong id="p29-out-hbar" class="result-value">173.625 m</strong>
-            <span id="p29-out-hbar-sub" class="result-note">Area A = 16.415 m&sup2;</span>
-          </div>
         </div>
 
         <div class="final-answers-box">
+          <div class="table-heading">Supporting Intermediate Values &amp; Summary</div>
           <div class="table-scroll">
             <table class="final-table">
               <thead>
@@ -1312,15 +1304,11 @@
       const hintP2 = document.getElementById("p29-hint-p2");
       const hintG = document.getElementById("p29-hint-g");
 
-      // Final Navy Cards
+      // Final Navy Cards (2 Answers: a & b)
       const outOmega = document.getElementById("p29-out-omega");
       const outRpm = document.getElementById("p29-out-rpm");
       const outF = document.getElementById("p29-out-F");
       const outFSub = document.getElementById("p29-out-F-sub");
-      const outH = document.getElementById("p29-out-h");
-      const outHSub = document.getElementById("p29-out-h-sub");
-      const outHbar = document.getElementById("p29-out-hbar");
-      const outHbarSub = document.getElementById("p29-out-hbar-sub");
 
       // Status, Error, Steps, SVG
       const elError = document.getElementById("p29-error");
@@ -1331,7 +1319,7 @@
       const elReset = document.getElementById("p29-reset-btn");
       const svgLayer = document.getElementById("p29-svg-layer");
 
-      // Final Table Cells
+      // Supporting Breakdown Table Cells
       const finR = document.getElementById("p29-fin-r");
       const finDAlt = document.getElementById("p29-fin-d-alt");
       const finGamma = document.getElementById("p29-fin-gamma");
@@ -1599,7 +1587,7 @@
         elError.classList.add("visible");
 
         [
-          outOmega, outRpm, outF, outFSub, outH, outHSub, outHbar, outHbarSub,
+          outOmega, outRpm, outF, outFSub,
           finR, finDAlt, finGamma, finGammaAlt, finH1, finH1Alt, finH2, finH2Alt,
           finH, finHAlt, finOmegaRow, finOmegaAlt, finRpmRow, finRpmAlt,
           finPTopWall, finPTopWallAlt, finC, finCAlt, finA, finAAlt,
@@ -1715,15 +1703,11 @@
         elError.classList.remove("visible");
         elError.innerHTML = "";
 
-        // Final Navy Cards
+        // Final Navy Cards (Strictly 2 Answers: a & b)
         outOmega.textContent = `${fmt(omega, 2)} rad/s`;
         outRpm.textContent = `${fmt(rpm, 2)} rpm`;
         outF.textContent = `${formatSci(F_kg)} kg`;
         outFSub.textContent = `${fmt(Math.round(F_kg), 0)} kgf (${fmt(F_MN, 2)} MN)`;
-        outH.textContent = `${fmt(h, 2)} m`;
-        outHSub.textContent = `p₁/γ = ${fmt(h1, 2)} m • h₂ = ${fmt(h2, 2)} m`;
-        outHbar.textContent = `${fmt(hbar, 3)} m`;
-        outHbarSub.textContent = `Area A = ${fmt(A, 3)} m²`;
 
         // Status Banner
         elBanner.classList.remove("invalid");
@@ -1731,7 +1715,7 @@
           `✓ VALID ROTATING STATE — h = ${fmt(h, 2)} m ≥ 0 • p₂ (${fmt(p2, 2)} kg/cm²) ≥ p_static (${fmt(pStatic, 2)} kg/cm²) • p₁ ≥ 0 (no cavitation)`;
         elStatusExtra.textContent = `F = ${fmt(F_MN, 2)} MN`;
 
-        // Summary Table
+        // Supporting Breakdown Table
         finR.textContent = `${fmt(r, 3)} m`;
         finDAlt.textContent = `d = ${fmt(d, 2)} m`;
         finGamma.textContent = `${fmt(gamma_kg_m3, 0)} kg/m³`;
