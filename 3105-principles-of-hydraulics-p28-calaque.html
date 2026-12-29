@@ -1,18 +1,10 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <title>PROBLEM 28: Ultimate Heights in a U-Tube Manometer — CE Hub</title>
-
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
-    crossorigin="anonymous"
-  />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <style>
     /* =====================================================================
@@ -448,6 +440,79 @@
       padding: 0 28px 24px;
     }
 
+    /* =====================================================================
+       PURE HTML/CSS STACKED FRACTIONS (No external CDN or raw $$ ever)
+       ===================================================================== */
+    .math-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      color: var(--text);
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .math-line.formula-center {
+      font-size: 1rem;
+      margin: 8px 0;
+    }
+
+    .math-line.note {
+      font-size: 0.86rem;
+      color: #475569;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin-top: 6px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.94em;
+      line-height: 1.15;
+    }
+
+    .frac > .num {
+      border-bottom: 1.5px solid var(--text);
+      padding: 0 6px 2px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .paren-lg {
+      font-size: 1.85em;
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .math-res {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    .math-sep {
+      color: #94a3b8;
+      margin: 0 6px;
+    }
+
     /* Formulas Grid */
     .formulas-grid {
       display: grid;
@@ -484,20 +549,14 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .formula-eq {
-      font-size: 0.98rem;
-      color: var(--navy);
-      margin: 6px 0;
-      overflow-x: auto;
+      margin-bottom: 4px;
     }
 
     .formula-note {
       font-size: 0.76rem;
       color: var(--muted);
       margin-top: 4px;
+      text-align: center;
     }
 
     /* Status Banner */
@@ -543,7 +602,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
     }
 
     .step-badge {
@@ -575,14 +636,8 @@
     }
 
     .step-body {
-      padding: 4px 0 2px;
+      padding: 2px 0;
       overflow-x: auto;
-      font-size: 0.97rem;
-      color: var(--text);
-    }
-
-    .step-body .katex-display {
-      margin: 0.55em 0;
     }
 
     /* Final Dark Navy Result Cards (Matches Reference Bottom Cards) */
@@ -764,10 +819,10 @@
       <div class="problem-box">
         <strong>Problem Statement:</strong> A U-tube <span class="live-val" id="p1-stmt-d">10 mm</span> in diameter with a
         <span class="live-val" id="p1-stmt-b">120 mm</span> horizontal base initially contains
-        <span class="live-val" id="p1-stmt-h0">120 mm</span> of mercury ($SG = $ <span class="live-val" id="p1-stmt-sgm">13.6</span>)
+        <span class="live-val" id="p1-stmt-h0">120 mm</span> of mercury (<i>SG</i> = <span class="live-val" id="p1-stmt-sgm">13.6</span>)
         in each vertical leg. If <span class="live-val" id="p1-stmt-V">12 mL</span> of water
-        ($SG = $ <span class="live-val" id="p1-stmt-sgp">1.00</span>) is poured into the right-hand leg,
-        what are the ultimate heights in the left-hand leg ($h_L$) and right-hand leg ($h_R$)?
+        (<i>SG</i> = <span class="live-val" id="p1-stmt-sgp">1.00</span>) is poured into the right-hand leg,
+        what are the ultimate heights in the left-hand leg (<b><i>h</i><sub>L</sub></b>) and right-hand leg (<b><i>h</i><sub>R</sub></b>)?
       </div>
 
       <!-- Two-Column Workspace -->
@@ -781,7 +836,7 @@
           <!-- Tube Diameter (d) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-d">Tube Inner Diameter ($d$)</label>
+              <label for="p1-d">Tube Inner Diameter (<i>d</i>)</label>
               <span class="param-unit-hint" id="p1-hint-d">A = 0.785 cm&sup2;</span>
             </div>
             <div class="control-row">
@@ -796,7 +851,7 @@
           <!-- Initial Height per Leg (h0) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-h0">Initial Height in Each Leg ($h_0$)</label>
+              <label for="p1-h0">Initial Height in Each Leg (<i>h</i><sub>0</sub>)</label>
               <span class="param-unit-hint" id="p1-hint-h0">2h<sub>0</sub> = 240 mm</span>
             </div>
             <div class="control-row">
@@ -811,7 +866,7 @@
           <!-- Horizontal Base Length (b) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-b">Horizontal Base Length ($b$)</label>
+              <label for="p1-b">Horizontal Base Length (<i>b</i>)</label>
               <span class="param-unit-hint" id="p1-hint-b">Total L = 360 mm</span>
             </div>
             <div class="control-row">
@@ -826,7 +881,7 @@
           <!-- Volume of Poured Liquid (V) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-V">Volume of Poured Liquid ($V$)</label>
+              <label for="p1-V">Volume of Poured Liquid (<i>V</i>)</label>
               <span class="param-unit-hint" id="p1-hint-V">= 12.0 cm&sup3;</span>
             </div>
             <div class="control-row">
@@ -841,7 +896,7 @@
           <!-- SG of Manometer Fluid (SG_m) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-sgm">Specific Gravity Bottom ($SG_m$)</label>
+              <label for="p1-sgm">Specific Gravity Bottom (<i>SG</i><sub>m</sub>)</label>
               <span class="param-unit-hint" id="p1-hint-sgm">Mercury</span>
             </div>
             <div class="control-row">
@@ -861,7 +916,7 @@
           <!-- SG of Poured Fluid (SG_p) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-sgp">Specific Gravity Poured ($SG_p$)</label>
+              <label for="p1-sgp">Specific Gravity Poured (<i>SG</i><sub>p</sub>)</label>
               <span class="param-unit-hint" id="p1-hint-sgp">Water</span>
             </div>
             <div class="control-row">
@@ -1025,7 +1080,7 @@
         </div>
       </div>
 
-      <!-- FORMULAS TO BE USED (Proper KaTeX Fractions) -->
+      <!-- FORMULAS TO BE USED (Pure HTML/CSS Stacked Fractions) -->
       <div class="section-block">
         <div class="section-label">
           <span>Formulas to be Used</span>
@@ -1034,38 +1089,59 @@
 
         <div class="formulas-grid">
           <div class="formula-card">
-            <div class="formula-name">1. Poured Liquid Height ($h$)</div>
-            <div class="formula-eq">$$V = \frac{\pi}{4} d^2 h \implies h = \frac{V}{A}$$</div>
-            <div class="formula-note">$1\text{ mL} = 1\text{ cm}^3 = 1{,}000\text{ mm}^3$</div>
+            <div class="formula-name">1. Poured Liquid Height (<i>h</i>)</div>
+            <div class="math-line formula-center">
+              <span><i>V</i> =</span>
+              <span class="frac"><span class="num">&pi;</span><span class="den">4</span></span>
+              <span><i>d</i><sup>2</sup><i>h</i> &rArr; <i>h</i> =</span>
+              <span class="frac"><span class="num"><i>V</i></span><span class="den"><i>A</i></span></span>
+            </div>
+            <div class="formula-note">1 mL = 1 cm<sup>3</sup> = 1,000 mm<sup>3</sup></div>
           </div>
 
           <div class="formula-card">
             <div class="formula-name">2. Bottom Fluid Conservation</div>
-            <div class="formula-eq">$$2h_0 + b = (R + x) + b + x$$</div>
-            <div class="formula-note">Simplifies to Eq. (1): $R + 2x = 2h_0$</div>
+            <div class="math-line formula-center">
+              <span>2<i>h</i><sub>0</sub> + <i>b</i> = (<i>R</i> + <i>x</i>) + <i>b</i> + <i>x</i></span>
+            </div>
+            <div class="formula-note">Simplifies to Eq. (1): <i>R</i> + 2<i>x</i> = 2<i>h</i><sub>0</sub></div>
           </div>
 
           <div class="formula-card">
-            <div class="formula-name">3. Pressure Head Sum ($1 \to 3$)</div>
-            <div class="formula-eq">$$\frac{p_1}{\gamma_w} + h\,SG_p - R\,SG_m = \frac{p_3}{\gamma_w}$$</div>
-            <div class="formula-note">Open to atmosphere: $p_1 = p_3 = 0$</div>
+            <div class="formula-name">3. Pressure Head Sum (1 &rarr; 3)</div>
+            <div class="math-line formula-center">
+              <span class="frac"><span class="num"><i>p</i><sub>1</sub></span><span class="den">&gamma;<sub><i>w</i></sub></span></span>
+              <span>+ <i>h</i>&middot;<i>SG</i><sub><i>p</i></sub> &minus; <i>R</i>&middot;<i>SG</i><sub><i>m</i></sub> =</span>
+              <span class="frac"><span class="num"><i>p</i><sub>3</sub></span><span class="den">&gamma;<sub><i>w</i></sub></span></span>
+            </div>
+            <div class="formula-note">Open to atmosphere: <i>p</i><sub>1</sub> = <i>p</i><sub>3</sub> = 0</div>
           </div>
 
           <div class="formula-card">
-            <div class="formula-name">4. Differential Rise ($R$)</div>
-            <div class="formula-eq">$$R = h \left(\frac{SG_p}{SG_m}\right)$$</div>
+            <div class="formula-name">4. Differential Rise (<i>R</i>)</div>
+            <div class="math-line formula-center">
+              <span><i>R</i> = <i>h</i></span>
+              <span class="paren-lg">(</span><span class="frac"><span class="num"><i>SG</i><sub><i>p</i></sub></span><span class="den"><i>SG</i><sub><i>m</i></sub></span></span><span class="paren-lg">)</span>
+            </div>
             <div class="formula-note">Bottom fluid rise above datum 2&ndash;2 (mm)</div>
           </div>
 
           <div class="formula-card">
-            <div class="formula-name">5. Interface Height ($x$)</div>
-            <div class="formula-eq">$$x = \frac{2h_0 - R}{2}$$</div>
+            <div class="formula-name">5. Interface Height (<i>x</i>)</div>
+            <div class="math-line formula-center">
+              <span><i>x</i> =</span>
+              <span class="frac"><span class="num">2<i>h</i><sub>0</sub> &minus; <i>R</i></span><span class="den">2</span></span>
+            </div>
             <div class="formula-note">Height of datum 2&ndash;2 above tube base (mm)</div>
           </div>
 
           <div class="formula-card">
             <div class="formula-name">6. Ultimate Leg Heights</div>
-            <div class="formula-eq">$$h_R = h + x, \qquad h_L = R + x$$</div>
+            <div class="math-line formula-center">
+              <span><i>h</i><sub>R</sub> = <i>h</i> + <i>x</i></span>
+              <span class="math-sep">|</span>
+              <span><i>h</i><sub>L</sub> = <i>R</i> + <i>x</i></span>
+            </div>
             <div class="formula-note">Measured vertically from U-tube base (mm)</div>
           </div>
         </div>
@@ -1076,7 +1152,7 @@
         </div>
       </div>
 
-      <!-- STEP-BY-STEP SOLUTION (Matches Reference Card Style + Stacked Fractions) -->
+      <!-- STEP-BY-STEP SOLUTION (Detailed Stacked Fractions) -->
       <div class="section-block">
         <div class="section-label">
           <span>Step-by-Step Hydraulic Analysis</span>
@@ -1094,25 +1170,25 @@
 
         <div class="final-grid">
           <div class="result-box">
-            <span class="result-label">1. Right-Hand Leg ($h_R$)</span>
+            <span class="result-label">1. Right-Hand Leg (<i>h</i><sub>R</sub>)</span>
             <strong id="p1-out-hR" class="result-value">267.17 mm</strong>
             <span id="p1-out-hR-sub" class="result-note">26.72 cm (0.2672 m)</span>
           </div>
 
           <div class="result-box">
-            <span class="result-label">2. Left-Hand Leg ($h_L$)</span>
+            <span class="result-label">2. Left-Hand Leg (<i>h</i><sub>L</sub>)</span>
             <strong id="p1-out-hL" class="result-value">125.62 mm</strong>
             <span id="p1-out-hL-sub" class="result-note">12.56 cm (0.1256 m)</span>
           </div>
 
           <div class="result-box">
-            <span class="result-label">3. Poured Column ($h$)</span>
+            <span class="result-label">3. Poured Column (<i>h</i>)</span>
             <strong id="p1-out-h" class="result-value">152.79 mm</strong>
             <span id="p1-out-h-sub" class="result-note">15.28 cm in right leg</span>
           </div>
 
           <div class="result-box">
-            <span class="result-label">4. Differential Rise ($R$)</span>
+            <span class="result-label">4. Differential Rise (<i>R</i>)</span>
             <strong id="p1-out-R" class="result-value">11.23 mm</strong>
             <span id="p1-out-x-sub" class="result-note">Interface x = 114.38 mm</span>
           </div>
@@ -1131,31 +1207,31 @@
             <tbody>
               <tr>
                 <td>Poured Fluid Column Height</td>
-                <td>$h$</td>
+                <td><i>h</i></td>
                 <td class="val-cell" id="p1-fin-h">152.79 mm</td>
                 <td class="val-cell" id="p1-fin-h-alt">15.28 cm (0.1528 m)</td>
               </tr>
               <tr>
                 <td>Bottom Fluid Rise Above Datum 2&ndash;2</td>
-                <td>$R$</td>
+                <td><i>R</i></td>
                 <td class="val-cell" id="p1-fin-R">11.23 mm</td>
                 <td class="val-cell" id="p1-fin-R-alt">1.12 cm (p&#x2082; = 1.499 kPa)</td>
               </tr>
               <tr>
                 <td>Interface Level Above Base</td>
-                <td>$x$</td>
+                <td><i>x</i></td>
                 <td class="val-cell" id="p1-fin-x">114.38 mm</td>
                 <td class="val-cell" id="p1-fin-x-alt">Drop from h&#x2080;: 5.62 mm</td>
               </tr>
               <tr class="main-row">
                 <td>Right-Hand Leg Ultimate Height (Final Answer 1)</td>
-                <td>$h_R$</td>
+                <td><i>h</i><sub>R</sub></td>
                 <td class="val-cell" id="p1-fin-hR-row">267.17 mm</td>
                 <td class="val-cell" id="p1-fin-hR-alt">26.72 cm (0.2672 m)</td>
               </tr>
               <tr class="main-row">
                 <td>Left-Hand Leg Ultimate Height (Final Answer 2)</td>
-                <td>$h_L$</td>
+                <td><i>h</i><sub>L</sub></td>
                 <td class="val-cell" id="p1-fin-hL-row">125.62 mm</td>
                 <td class="val-cell" id="p1-fin-hL-alt">12.56 cm (0.1256 m)</td>
               </tr>
@@ -1163,7 +1239,7 @@
           </table>
 
           <div class="rounding-note" id="p1-rounding-note">
-            <strong>Precision note:</strong> This solver retains full floating-point precision through every step. Gage pressure at datum 2&ndash;2 uses $\gamma_w = 9{,}810\text{ N/m}^3$.
+            <strong>Precision note:</strong> This solver retains full floating-point precision through every step. Gage pressure at datum 2&ndash;2 uses &gamma;<sub>w</sub> = 9,810 N/m<sup>3</sup>.
           </div>
         </div>
       </div>
@@ -1187,36 +1263,6 @@
     (function () {
       const DEFAULTS = { d: 10, h0: 120, b: 120, V: 12, sgm: 13.6, sgp: 1.00 };
       const GAMMA_W = 9810; // N/m^3
-
-      const KATEX_OPTIONS = {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "$", right: "$", display: false }
-        ],
-        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
-        throwOnError: false
-      };
-
-      function renderMath(targetEl) {
-        if (targetEl && typeof window.renderMathInElement === "function") {
-          window.renderMathInElement(targetEl, KATEX_OPTIONS);
-        }
-      }
-
-      function scheduleMathHydration() {
-        let attempts = 0;
-        const tick = () => {
-          if (typeof window.renderMathInElement === "function") {
-            renderMath(document.body);
-            return;
-          }
-          if (attempts < 25) {
-            attempts += 1;
-            window.setTimeout(tick, 80);
-          }
-        };
-        tick();
-      }
 
       // Inputs & Sliders
       const elD = document.getElementById("p1-d");
@@ -1330,6 +1376,11 @@
       const fbHRLbl = document.getElementById("p1-fb-hR-lbl");
       const fbBLbl = document.getElementById("p1-fb-b-lbl");
 
+      // Pure HTML/CSS Stacked Fraction Helper
+      function frac(num, den) {
+        return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+      }
+
       function fmt(num, dec) {
         return num.toLocaleString("en-US", {
           minimumFractionDigits: dec,
@@ -1409,10 +1460,13 @@
               <span class="step-badge step-badge--yellow">Warning</span>
               <span class="step-title">Waiting for Valid SI Inputs</span>
             </div>
-            <div class="step-body">Ensure $d > 0$, $h_0 > 0$, $b > 0$, $V > 0$, $SG_m > SG_p > 0$, and $x > 0\\text{ mm}$ so the bottom fluid stays in both vertical legs.</div>
+            <div class="step-body">
+              <div class="math-line note">
+                Ensure <i>d</i> &gt; 0, <i>h</i><sub>0</sub> &gt; 0, <i>b</i> &gt; 0, <i>V</i> &gt; 0, <i>SG</i><sub>m</sub> &gt; <i>SG</i><sub>p</sub> &gt; 0, and <i>x</i> &gt; 0 mm so the bottom fluid remains in both vertical legs.
+              </div>
+            </div>
           </li>
         `;
-        renderMath(elSteps);
 
         faHlLbl.textContent = "—";
         faHrLbl.textContent = "—";
@@ -1616,6 +1670,7 @@
 
         const d_cm = d_mm / 10;
         const A_cm2 = (Math.PI / 4) * d_cm * d_cm;
+        const A_mm2 = (Math.PI / 4) * d_mm * d_mm;
         const h_cm = V_mL / A_cm2;
         const h = h_cm * 10;
         const R = h * (sgp / sgm);
@@ -1671,17 +1726,19 @@
         const x_rd = (twoH0 - R_rd) / 2;
         roundingNote.innerHTML =
           `<strong>Precision note:</strong> This solver retains full floating-point precision through every step ` +
-          `(giving $h_R = ${fmt(hR, 2)}\\text{ mm}$ and $h_L = ${fmt(hL, 2)}\\text{ mm}$). ` +
-          `Rounding intermediate values to $h = ${fmt(hR_rd, 1)}\\text{ mm}$ and $R = ${fmt(R_rd, 2)}\\text{ mm}$ by hand gives ` +
-          `$x = ${fmt(x_rd, 2)}\\text{ mm}$, $h_R = ${fmt(hR_rd + x_rd, 2)}\\text{ mm}$, and ` +
-          `$h_L = ${fmt(R_rd + x_rd, 2)}\\text{ mm}$. Datum 2&ndash;2 pressure uses $\\gamma_w = 9{,}810\\text{ N/m}^3$.`;
+          `(giving <i>h</i><sub>R</sub> = ${fmt(hR, 2)} mm and <i>h</i><sub>L</sub> = ${fmt(hL, 2)} mm). ` +
+          `Rounding intermediate values to <i>h</i> = ${fmt(hR_rd, 1)} mm and <i>R</i> = ${fmt(R_rd, 2)} mm by hand gives ` +
+          `<i>x</i> = ${fmt(x_rd, 2)} mm, <strong><i>h</i><sub>R</sub> = ${fmt(hR_rd + x_rd, 2)} mm</strong>, and ` +
+          `<strong><i>h</i><sub>L</sub> = ${fmt(R_rd + x_rd, 2)} mm</strong>. Datum 2&ndash;2 pressure uses &gamma;<sub>w</sub> = 9,810 N/m<sup>3</sup>.`;
 
-        // Live 5-Step Solution with KaTeX Stacked Fractions (NO SLASHES)
+        // Live Detailed 5-Step Solution (100% Pure HTML/CSS Stacked Fractions — No Slashes)
         const fBot = fluidName(sgm, true).toLowerCase();
         const fTop = fluidName(sgp, false).toLowerCase();
         const dMmStr = fmt(d_mm, 1);
+        const dCmStr = fmt(d_cm, 2);
         const vStr = fmt(V_mL, 2);
         const aCm2Str = fmt(A_cm2, 4);
+        const aMm2Str = fmt(A_mm2, 2);
         const hCmStr = fmt(h_cm, 4);
         const hStr = fmt(h, 2);
         const hExactStr = fmt(h, 4);
@@ -1705,11 +1762,31 @@
           <li class="step-card">
             <div class="step-head">
               <span class="step-badge">Step 1</span>
-              <span class="step-title">Height of Poured ${fluidName(sgp, false)} Column in Right-Hand Leg ($h$)</span>
+              <span class="step-title">Height of Poured ${fluidName(sgp, false)} Column in Right-Hand Leg (<i>h</i>)</span>
             </div>
             <div class="step-body">
-              $$V = \\frac{\\pi}{4}\\left(\\frac{d}{10}\\right)^2 h \\implies h = \\frac{V}{A}, \\qquad A = \\frac{\\pi}{4}\\left(\\frac{${dMmStr}}{10}\\right)^2 = ${aCm2Str}\\text{ cm}^2$$
-              $$h = \\frac{${vStr}\\text{ cm}^3}{${aCm2Str}\\text{ cm}^2} = ${hCmStr}\\text{ cm} = ${hStr}\\text{ mm} \\quad (\\text{exact: } ${hExactStr}\\text{ mm})$$
+              <div class="math-line">
+                <span><i>d</i> =</span>
+                ${frac(`${dMmStr} mm`, "10")}
+                <span>= ${dCmStr} cm</span>
+                <span class="math-sep">|</span>
+                <span><i>A</i> =</span>
+                ${frac("&pi;", "4")}
+                <span><i>d</i><sup>2</sup> =</span>
+                ${frac("&pi;", "4")}
+                <span>(${dCmStr} cm)<sup>2</sup> = <b>${aCm2Str} cm<sup>2</sup></b></span>
+              </div>
+              <div class="math-line">
+                <span><i>V</i> = <i>A</i> &middot; <i>h</i> &rArr; <i>h</i> =</span>
+                ${frac("<i>V</i>", "<i>A</i>")}
+                <span>=</span>
+                ${frac(`${vStr} cm<sup>3</sup>`, `${aCm2Str} cm<sup>2</sup>`)}
+                <span>= ${hCmStr} cm =</span>
+                <span class="math-res">${hStr} mm</span>
+              </div>
+              <div class="math-line note">
+                Conversion: 1 mL = 1 cm<sup>3</sup> &bull; Cross-sectional area <i>A</i> = ${aMm2Str} mm<sup>2</sup> &bull; Exact: <i>h</i> = ${hExactStr} mm
+              </div>
             </div>
           </li>
 
@@ -1719,9 +1796,19 @@
               <span class="step-title">Conservation of ${fluidName(sgm, true)} Volume &mdash; Eq. (1)</span>
             </div>
             <div class="step-body">
-              $$h_0 + b + h_0 = (R + x) + b + x \\implies R + 2x = 2h_0$$
-              $${h0Str} + ${bStr} + ${h0Str} = R + x + ${bStr} + x \\quad (L_{\\text{total}} = ${lTotalStr}\\text{ mm of ${fBot}})$$
-              $$\\text{Eq. (1):} \\qquad R + 2x = ${twoH0Str}\\text{ mm}$$
+              <div class="math-line">
+                <span><i>h</i><sub>0</sub> + <i>b</i> + <i>h</i><sub>0</sub> = (<i>R</i> + <i>x</i>) + <i>b</i> + <i>x</i> &rArr; <i>R</i> + 2<i>x</i> = 2<i>h</i><sub>0</sub></span>
+              </div>
+              <div class="math-line">
+                <span>${h0Str} + ${bStr} + ${h0Str} = <i>R</i> + <i>x</i> + ${bStr} + <i>x</i></span>
+              </div>
+              <div class="math-line">
+                <span><b>Eq. (1):</b></span>
+                <span class="math-res"><i>R</i> + 2<i>x</i> = ${twoH0Str} mm</span>
+              </div>
+              <div class="math-line note">
+                Total length of ${fBot} inside the uniform-diameter tube: <i>L</i><sub>total</sub> = ${lTotalStr} mm
+              </div>
             </div>
           </li>
 
@@ -1731,35 +1818,72 @@
               <span class="step-title">Pressure Head Sum from Point 1 to Point 3 (mm of Water)</span>
             </div>
             <div class="step-body">
-              $$\\frac{p_1}{\\gamma_w} + h\\,SG_p - R\\,SG_m = \\frac{p_3}{\\gamma_w} \\qquad (p_1 = p_3 = 0\\text{ gage})$$
-              $$0 + (${hStr})(${sgpStr}) - R(${sgmStr}) = 0 \\implies R = \\frac{${headStr}}{${sgmStr}} = ${rStr}\\text{ mm} \\quad (\\text{exact: } ${rExactStr}\\text{ mm})$$
+              <div class="math-line">
+                ${frac("<i>p</i><sub>1</sub>", "&gamma;<sub><i>w</i></sub>")}
+                <span>+ <i>h</i> &middot; <i>SG</i><sub><i>p</i></sub> &minus; <i>R</i> &middot; <i>SG</i><sub><i>m</i></sub> =</span>
+                ${frac("<i>p</i><sub>3</sub>", "&gamma;<sub><i>w</i></sub>")}
+              </div>
+              <div class="math-line">
+                <span>0 + (${hStr})(${sgpStr}) &minus; <i>R</i>(${sgmStr}) = 0 &rArr; <i>R</i> =</span>
+                ${frac("<i>h</i> &middot; <i>SG</i><sub><i>p</i></sub>", "<i>SG</i><sub><i>m</i></sub>")}
+                <span>=</span>
+                ${frac(`(${hStr})(${sgpStr})`, sgmStr)}
+                <span>=</span>
+                ${frac(headStr, sgmStr)}
+                <span>=</span>
+                <span class="math-res">${rStr} mm</span>
+              </div>
+              <div class="math-line note">
+                Both legs open to atmosphere (<i>p</i><sub>1</sub> = <i>p</i><sub>3</sub> = 0 gage) &bull; Exact: <i>R</i> = ${rExactStr} mm above datum 2&ndash;2
+              </div>
             </div>
           </li>
 
           <li class="step-card">
             <div class="step-head">
               <span class="step-badge step-badge--yellow">Step 4</span>
-              <span class="step-title">Substitute $R$ into Eq. (1) to Solve for $x$</span>
+              <span class="step-title">Substitute <i>R</i> into Eq. (1) to Solve for <i>x</i></span>
             </div>
             <div class="step-body">
-              $$R + 2x = 2h_0 \\implies x = \\frac{2h_0 - R}{2} = \\frac{${twoH0Str} - ${rStr}}{2} = \\frac{${diffStr}}{2}$$
-              $$x = ${xStr}\\text{ mm} \\quad (\\text{exact: } ${xExactStr}\\text{ mm; ${fTop}–${fBot} interface height})$$
+              <div class="math-line">
+                <span><i>R</i> + 2<i>x</i> = 2<i>h</i><sub>0</sub> &rArr; 2<i>x</i> = 2<i>h</i><sub>0</sub> &minus; <i>R</i> &rArr; <i>x</i> =</span>
+                ${frac("2<i>h</i><sub>0</sub> &minus; <i>R</i>", "2")}
+              </div>
+              <div class="math-line">
+                <span><i>x</i> =</span>
+                ${frac(`${twoH0Str} &minus; ${rStr}`, "2")}
+                <span>=</span>
+                ${frac(diffStr, "2")}
+                <span>=</span>
+                <span class="math-res">${xStr} mm</span>
+              </div>
+              <div class="math-line note">
+                Exact: <i>x</i> = ${xExactStr} mm (${fTop}&ndash;${fBot} interface height above horizontal base; right leg dropped ${fmt(dropRight, 2)} mm)
+              </div>
             </div>
           </li>
 
           <li class="step-card">
             <div class="step-head">
               <span class="step-badge">Step 5</span>
-              <span class="step-title">Ultimate Fluid Heights in Both Legs ($h_R$ and $h_L$)</span>
+              <span class="step-title">Ultimate Fluid Heights in Both Legs (<i>h</i><sub>R</sub> and <i>h</i><sub>L</sub>)</span>
             </div>
             <div class="step-body">
-              $$h_R = h + x = ${hStr} + ${xStr} = ${hRStr}\\text{ mm}$$
-              $$h_L = R + x = ${rStr} + ${xStr} = ${hLStr}\\text{ mm} \\qquad \\left(\\text{Check: } ${hLStr} + ${bStr} + ${xStr} = ${checkLenStr}\\text{ mm}\\right)$$
+              <div class="math-line">
+                <span><b>Right-hand leg:</b>&nbsp; <i>h</i><sub>R</sub> = <i>h</i> + <i>x</i> = ${hStr} + ${xStr} =</span>
+                <span class="math-res">${hRStr} mm</span>
+              </div>
+              <div class="math-line">
+                <span><b>Left-hand leg:</b>&nbsp; <i>h</i><sub>L</sub> = <i>R</i> + <i>x</i> = ${rStr} + ${xStr} =</span>
+                <span class="math-res">${hLStr} mm</span>
+              </div>
+              <div class="math-line note">
+                Volume verification check: <i>h</i><sub>L</sub> + <i>b</i> + <i>x</i> = ${hLStr} + ${bStr} + ${xStr} = ${checkLenStr} mm = <i>L</i><sub>total</sub>
+              </div>
             </div>
           </li>
         `;
 
-        [elSteps, roundingNote].forEach(renderMath);
         updateSVG(d_mm, h0, b_mm, h, R, x, hL, hR);
       }
 
@@ -1809,7 +1933,6 @@
 
       window.solveP1 = solveP1;
       solveP1();
-      scheduleMathHydration();
     })();
   </script>
 </body>
