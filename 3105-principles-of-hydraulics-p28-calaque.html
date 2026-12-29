@@ -3,7 +3,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>PROBLEM 28: Ultimate Fluid Heights in a U-Tube Manometer — CE Hub</title>
+  <title>PROBLEM P28: Ultimate Heights in a U-Tube Manometer — CE Hub</title>
 
   <style>
     /* =====================================================================
@@ -581,7 +581,7 @@
       color: var(--err-text);
     }
 
-    /* Step-by-Step Cards (Matches Reference Screenshot) */
+    /* Step-by-Step Cards */
     .steps-grid {
       display: flex;
       flex-direction: column;
@@ -801,7 +801,7 @@
       <div class="brand-group">
         <span class="brand-badge">CE Hub</span>
         <span class="topic-pill">Hydraulics</span>
-        <h1 class="header-title">Principles of Hydraulics</h1>
+        <h1 class="header-title">U-Tube Manometer Ultimate Heights</h1>
       </div>
       <div class="header-actions">
         <a href="3105-multiple-reservoir-p30-calaque.html" class="nav-btn">&larr; Prev (P30)</a>
@@ -812,11 +812,11 @@
   </header>
 
   <main class="page-wrap">
-    <section class="solver-card" id="solver-p1" aria-labelledby="p1-heading">
+    <section class="solver-card" id="solver-p28" aria-labelledby="p28-heading">
       <!-- Card Title -->
       <div class="card-top">
         <div>
-          <h2 id="p1-heading">Problem 28: Ultimate Fluid Heights in a U-Tube Manometer</h2>
+          <h2 id="p28-heading">Problem P28: Ultimate Fluid Heights in a U-Tube Manometer</h2>
           <span class="source-tag">Fluid Mechanics and Hydraulics &bull; Gillesania, D.I.T. (Problem 2-31)</span>
         </div>
         <span class="convention-tag">SI Units (mm, cm, mL, kPa)</span>
@@ -824,11 +824,11 @@
 
       <!-- Dynamic Problem Statement -->
       <div class="problem-box">
-        <strong>Problem Statement:</strong> A U-tube <span class="live-val" id="p1-stmt-d">10 mm</span> in diameter with a
-        <span class="live-val" id="p1-stmt-b">120 mm</span> horizontal base initially contains
-        <span class="live-val" id="p1-stmt-h0">120 mm</span> of mercury (<i>SG</i> = <span class="live-val" id="p1-stmt-sgm">13.6</span>)
-        in each vertical leg. If <span class="live-val" id="p1-stmt-V">12 mL</span> of water
-        (<i>SG</i> = <span class="live-val" id="p1-stmt-sgp">1.00</span>) is poured into the right-hand leg,
+        <strong>Problem Statement:</strong> A U-tube <span class="live-val" id="p28-stmt-d">10 mm</span> in diameter with a
+        <span class="live-val" id="p28-stmt-b">120 mm</span> horizontal base initially contains
+        <span class="live-val" id="p28-stmt-h0">120 mm</span> of mercury (<i>SG</i> = <span class="live-val" id="p28-stmt-sgm">13.6</span>)
+        in each vertical leg. If <span class="live-val" id="p28-stmt-V">12 mL</span> of water
+        (<i>SG</i> = <span class="live-val" id="p28-stmt-sgp">1.00</span>) is poured into the right-hand leg,
         what are the ultimate heights in the left-hand leg (<b><i>h</i><sub>L</sub></b>) and right-hand leg (<b><i>h</i><sub>R</sub></b>)?
       </div>
 
@@ -843,13 +843,13 @@
           <!-- Tube Diameter (d) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-d">Tube Inner Diameter (<i>d</i>)</label>
-              <span class="param-unit-hint" id="p1-hint-d">A = 0.785 cm&sup2;</span>
+              <label for="p28-d">Tube Inner Diameter (<i>d</i>)</label>
+              <span class="param-unit-hint" id="p28-hint-d">A = 0.785 cm&sup2;</span>
             </div>
             <div class="control-row">
-              <input type="range" id="p1-d-slider" min="5" max="30" step="0.5" value="10" aria-label="Tube diameter slider" />
+              <input type="range" id="p28-d-slider" min="5" max="30" step="0.5" value="10" aria-label="Tube diameter slider" />
               <div class="num-wrap">
-                <input type="number" id="p1-d" value="10" step="0.5" min="1" />
+                <input type="number" id="p28-d" value="10" step="0.5" min="1" />
                 <span class="unit-pill">mm</span>
               </div>
             </div>
@@ -858,13 +858,13 @@
           <!-- Initial Height per Leg (h0) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-h0">Initial Height in Each Leg (<i>h</i><sub>0</sub>)</label>
-              <span class="param-unit-hint" id="p1-hint-h0">2h<sub>0</sub> = 240 mm</span>
+              <label for="p28-h0">Initial Height in Each Leg (<i>h</i><sub>0</sub>)</label>
+              <span class="param-unit-hint" id="p28-hint-h0">2h<sub>0</sub> = 240 mm</span>
             </div>
             <div class="control-row">
-              <input type="range" id="p1-h0-slider" min="30" max="250" step="5" value="120" aria-label="Initial height slider" />
+              <input type="range" id="p28-h0-slider" min="30" max="250" step="5" value="120" aria-label="Initial height slider" />
               <div class="num-wrap">
-                <input type="number" id="p1-h0" value="120" step="5" min="1" />
+                <input type="number" id="p28-h0" value="120" step="5" min="1" />
                 <span class="unit-pill">mm</span>
               </div>
             </div>
@@ -873,13 +873,13 @@
           <!-- Horizontal Base Length (b) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-b">Horizontal Base Length (<i>b</i>)</label>
-              <span class="param-unit-hint" id="p1-hint-b">Total L = 360 mm</span>
+              <label for="p28-b">Horizontal Base Length (<i>b</i>)</label>
+              <span class="param-unit-hint" id="p28-hint-b">Total L = 360 mm</span>
             </div>
             <div class="control-row">
-              <input type="range" id="p1-b-slider" min="40" max="250" step="5" value="120" aria-label="Horizontal base length slider" />
+              <input type="range" id="p28-b-slider" min="40" max="250" step="5" value="120" aria-label="Horizontal base length slider" />
               <div class="num-wrap">
-                <input type="number" id="p1-b" value="120" step="5" min="1" />
+                <input type="number" id="p28-b" value="120" step="5" min="1" />
                 <span class="unit-pill">mm</span>
               </div>
             </div>
@@ -888,13 +888,13 @@
           <!-- Volume of Poured Liquid (V) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-V">Volume of Poured Liquid (<i>V</i>)</label>
-              <span class="param-unit-hint" id="p1-hint-V">= 12.0 cm&sup3;</span>
+              <label for="p28-V">Volume of Poured Liquid (<i>V</i>)</label>
+              <span class="param-unit-hint" id="p28-hint-V">= 12.0 cm&sup3;</span>
             </div>
             <div class="control-row">
-              <input type="range" id="p1-V-slider" min="1" max="60" step="0.5" value="12" aria-label="Poured liquid volume slider" />
+              <input type="range" id="p28-V-slider" min="1" max="60" step="0.5" value="12" aria-label="Poured liquid volume slider" />
               <div class="num-wrap">
-                <input type="number" id="p1-V" value="12" step="0.5" min="0.1" />
+                <input type="number" id="p28-V" value="12" step="0.5" min="0.1" />
                 <span class="unit-pill">mL</span>
               </div>
             </div>
@@ -903,13 +903,13 @@
           <!-- SG of Manometer Fluid (SG_m) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-sgm">Specific Gravity Bottom (<i>SG</i><sub>m</sub>)</label>
-              <span class="param-unit-hint" id="p1-hint-sgm">Mercury</span>
+              <label for="p28-sgm">Specific Gravity Bottom (<i>SG</i><sub>m</sub>)</label>
+              <span class="param-unit-hint" id="p28-hint-sgm">Mercury</span>
             </div>
             <div class="control-row">
-              <input type="range" id="p1-sgm-slider" min="1.1" max="15.0" step="0.1" value="13.6" aria-label="Manometer fluid specific gravity slider" />
+              <input type="range" id="p28-sgm-slider" min="1.1" max="15.0" step="0.1" value="13.6" aria-label="Manometer fluid specific gravity slider" />
               <div class="num-wrap">
-                <input type="number" id="p1-sgm" value="13.6" step="0.1" min="0.1" />
+                <input type="number" id="p28-sgm" value="13.6" step="0.1" min="0.1" />
                 <span class="unit-pill">SG</span>
               </div>
             </div>
@@ -923,13 +923,13 @@
           <!-- SG of Poured Fluid (SG_p) -->
           <div class="param-group">
             <div class="param-header">
-              <label for="p1-sgp">Specific Gravity Poured (<i>SG</i><sub>p</sub>)</label>
-              <span class="param-unit-hint" id="p1-hint-sgp">Water</span>
+              <label for="p28-sgp">Specific Gravity Poured (<i>SG</i><sub>p</sub>)</label>
+              <span class="param-unit-hint" id="p28-hint-sgp">Water</span>
             </div>
             <div class="control-row">
-              <input type="range" id="p1-sgp-slider" min="0.5" max="2.0" step="0.01" value="1.00" aria-label="Poured fluid specific gravity slider" />
+              <input type="range" id="p28-sgp-slider" min="0.5" max="2.0" step="0.01" value="1.00" aria-label="Poured fluid specific gravity slider" />
               <div class="num-wrap">
-                <input type="number" id="p1-sgp" value="1.00" step="0.01" min="0.01" />
+                <input type="number" id="p28-sgp" value="1.00" step="0.01" min="0.01" />
                 <span class="unit-pill">SG</span>
               </div>
             </div>
@@ -940,11 +940,11 @@
             </div>
           </div>
 
-          <button type="button" class="btn-reset" id="p1-reset-btn">
-            Reset to Default Values (Problem 28)
+          <button type="button" class="btn-reset" id="p28-reset-btn">
+            Reset to Default Values (Problem P28)
           </button>
 
-          <div class="error-box" id="p1-error" role="alert" aria-live="polite"></div>
+          <div class="error-box" id="p28-error" role="alert" aria-live="polite"></div>
         </aside>
 
         <!-- Live Side-by-Side SVG Diagram -->
@@ -955,19 +955,19 @@
           </div>
           <svg viewBox="0 0 660 365" role="img" aria-label="Side-by-side U-tube diagrams showing initial mercury level in Figure (a) and final mercury and water levels in Figure (b)">
             <defs>
-              <marker id="p1-dim-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <marker id="p28-dim-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0a192f" />
               </marker>
-              <marker id="p1-dim-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <marker id="p28-dim-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#0a192f" />
               </marker>
-              <marker id="p1-accent-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <marker id="p28-accent-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e56a0" />
               </marker>
-              <marker id="p1-accent-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <marker id="p28-accent-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                 <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#1e56a0" />
               </marker>
-              <pattern id="p1-water-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+              <pattern id="p28-water-dots" width="6" height="6" patternUnits="userSpaceOnUse">
                 <circle cx="1.5" cy="1.5" r="0.7" fill="#1e56a0" fill-opacity="0.45" />
                 <circle cx="4.5" cy="4.5" r="0.7" fill="#1e56a0" fill-opacity="0.45" />
               </pattern>
@@ -981,35 +981,35 @@
               INITIAL STATE (EQUAL LEGS)
             </text>
 
-            <path id="p1-fa-hg" d="" fill="#334155" />
-            <path id="p1-fa-tube" d="" fill="none" stroke="#0a192f" stroke-width="2" stroke-linejoin="round" />
+            <path id="p28-fa-hg" d="" fill="#334155" />
+            <path id="p28-fa-tube" d="" fill="none" stroke="#0a192f" stroke-width="2" stroke-linejoin="round" />
 
-            <line id="p1-fa-d-ext-l" x1="86" y1="44" x2="86" y2="57" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fa-d-ext-r" x1="98" y1="44" x2="98" y2="57" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fa-d-line" x1="76" y1="49" x2="108" y2="49" stroke="#0a192f" stroke-width="1.2" />
-            <text id="p1-fa-d-lbl" x="112" y="53" font-size="10.2" font-weight="700" fill="#0a192f">10 mm &Oslash;</text>
+            <line id="p28-fa-d-ext-l" x1="86" y1="44" x2="86" y2="57" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fa-d-ext-r" x1="98" y1="44" x2="98" y2="57" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fa-d-line" x1="76" y1="49" x2="108" y2="49" stroke="#0a192f" stroke-width="1.2" />
+            <text id="p28-fa-d-lbl" x="112" y="53" font-size="10.2" font-weight="700" fill="#0a192f">10 mm &Oslash;</text>
 
-            <line id="p1-fa-hg-ptr" x1="126" y1="252" x2="102" y2="274" stroke="#64748b" stroke-width="1.1" />
-            <text id="p1-fa-hg-lbl" x="129" y="255" font-size="10.2" font-weight="700" fill="#334155">Mercury</text>
+            <line id="p28-fa-hg-ptr" x1="126" y1="252" x2="102" y2="274" stroke="#64748b" stroke-width="1.1" />
+            <text id="p28-fa-hg-lbl" x="129" y="255" font-size="10.2" font-weight="700" fill="#334155">Mercury</text>
 
-            <line id="p1-fa-hl-ext" x1="56" y1="196" x2="84" y2="196" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
-            <line id="p1-fa-hl-bot" x1="56" y1="286" x2="84" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
-            <line id="p1-fa-hl-line" x1="63" y1="198" x2="63" y2="284" stroke="#0a192f" stroke-width="1.3"
-                  marker-start="url(#p1-dim-start)" marker-end="url(#p1-dim-end)" />
-            <text id="p1-fa-hl-lbl" x="51" y="241" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0a192f" transform="rotate(-90 51 241)">120 mm</text>
+            <line id="p28-fa-hl-ext" x1="56" y1="196" x2="84" y2="196" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fa-hl-bot" x1="56" y1="286" x2="84" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fa-hl-line" x1="63" y1="198" x2="63" y2="284" stroke="#0a192f" stroke-width="1.3"
+                  marker-start="url(#p28-dim-start)" marker-end="url(#p28-dim-end)" />
+            <text id="p28-fa-hl-lbl" x="51" y="241" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0a192f" transform="rotate(-90 51 241)">120 mm</text>
 
-            <line id="p1-fa-hr-ext" x1="226" y1="196" x2="254" y2="196" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
-            <line id="p1-fa-hr-bot" x1="226" y1="286" x2="254" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
-            <line id="p1-fa-hr-line" x1="247" y1="198" x2="247" y2="284" stroke="#0a192f" stroke-width="1.3"
-                  marker-start="url(#p1-dim-start)" marker-end="url(#p1-dim-end)" />
-            <text id="p1-fa-hr-lbl" x="260" y="241" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0a192f" transform="rotate(-90 260 241)">120 mm</text>
+            <line id="p28-fa-hr-ext" x1="226" y1="196" x2="254" y2="196" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fa-hr-bot" x1="226" y1="286" x2="254" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fa-hr-line" x1="247" y1="198" x2="247" y2="284" stroke="#0a192f" stroke-width="1.3"
+                  marker-start="url(#p28-dim-start)" marker-end="url(#p28-dim-end)" />
+            <text id="p28-fa-hr-lbl" x="260" y="241" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0a192f" transform="rotate(-90 260 241)">120 mm</text>
 
-            <line id="p1-fa-b-ext-l" x1="91" y1="292" x2="91" y2="318" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fa-b-ext-r" x1="219" y1="292" x2="219" y2="318" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fa-b-line" x1="94" y1="311" x2="216" y2="311" stroke="#0a192f" stroke-width="1.3"
-                  marker-start="url(#p1-dim-start)" marker-end="url(#p1-dim-end)" />
+            <line id="p28-fa-b-ext-l" x1="91" y1="292" x2="91" y2="318" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fa-b-ext-r" x1="219" y1="292" x2="219" y2="318" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fa-b-line" x1="94" y1="311" x2="216" y2="311" stroke="#0a192f" stroke-width="1.3"
+                  marker-start="url(#p28-dim-start)" marker-end="url(#p28-dim-end)" />
             <rect x="122" y="302" width="66" height="16" fill="#ffffff" />
-            <text id="p1-fa-b-lbl" x="155" y="314" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a192f">120 mm</text>
+            <text id="p28-fa-b-lbl" x="155" y="314" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a192f">120 mm</text>
 
             <text x="155" y="346" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0a192f">Figure (a)</text>
 
@@ -1018,66 +1018,66 @@
               FINAL STATE (AFTER POURING)
             </text>
 
-            <path id="p1-fb-hg" d="" fill="#334155" />
-            <rect id="p1-fb-water" x="544" y="86" width="12" height="114" fill="#93c5fd" />
-            <rect id="p1-fb-water-pat" x="544" y="86" width="12" height="114" fill="url(#p1-water-dots)" />
-            <line id="p1-fb-wtop" x1="544" y1="86" x2="556" y2="86" stroke="#1e56a0" stroke-width="1.8" />
-            <line id="p1-fb-mleft" x1="416" y1="192" x2="428" y2="192" stroke="#0a192f" stroke-width="1.8" />
+            <path id="p28-fb-hg" d="" fill="#334155" />
+            <rect id="p28-fb-water" x="544" y="86" width="12" height="114" fill="#93c5fd" />
+            <rect id="p28-fb-water-pat" x="544" y="86" width="12" height="114" fill="url(#p28-water-dots)" />
+            <line id="p28-fb-wtop" x1="544" y1="86" x2="556" y2="86" stroke="#1e56a0" stroke-width="1.8" />
+            <line id="p28-fb-mleft" x1="416" y1="192" x2="428" y2="192" stroke="#0a192f" stroke-width="1.8" />
 
-            <path id="p1-fb-tube" d="" fill="none" stroke="#0a192f" stroke-width="2" stroke-linejoin="round" />
+            <path id="p28-fb-tube" d="" fill="none" stroke="#0a192f" stroke-width="2" stroke-linejoin="round" />
 
-            <line id="p1-fb-datum" x1="388" y1="200" x2="582" y2="200" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3" />
+            <line id="p28-fb-datum" x1="388" y1="200" x2="582" y2="200" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3" />
 
-            <text id="p1-fb-pt1" x="536" y="90" text-anchor="end" font-size="10.2" font-weight="800" fill="#1e56a0">1</text>
-            <text id="p1-fb-pt2r" x="536" y="196" text-anchor="end" font-size="10" font-weight="800" fill="#d97706">2</text>
-            <text id="p1-fb-pt2l" x="435" y="213" font-size="10" font-weight="800" fill="#d97706">2</text>
-            <text id="p1-fb-pt3" x="435" y="191" font-size="10.2" font-weight="800" fill="#0a192f">3</text>
+            <text id="p28-fb-pt1" x="536" y="90" text-anchor="end" font-size="10.2" font-weight="800" fill="#1e56a0">1</text>
+            <text id="p28-fb-pt2r" x="536" y="196" text-anchor="end" font-size="10" font-weight="800" fill="#d97706">2</text>
+            <text id="p28-fb-pt2l" x="435" y="213" font-size="10" font-weight="800" fill="#d97706">2</text>
+            <text id="p28-fb-pt3" x="435" y="191" font-size="10.2" font-weight="800" fill="#0a192f">3</text>
 
-            <line id="p1-fb-d-ext-l" x1="416" y1="44" x2="416" y2="57" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fb-d-ext-r" x1="428" y1="44" x2="428" y2="57" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fb-d-line" x1="406" y1="49" x2="438" y2="49" stroke="#0a192f" stroke-width="1.2" />
-            <text id="p1-fb-d-lbl" x="442" y="53" font-size="10.2" font-weight="700" fill="#0a192f">10 mm &Oslash;</text>
+            <line id="p28-fb-d-ext-l" x1="416" y1="44" x2="416" y2="57" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fb-d-ext-r" x1="428" y1="44" x2="428" y2="57" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fb-d-line" x1="406" y1="49" x2="438" y2="49" stroke="#0a192f" stroke-width="1.2" />
+            <text id="p28-fb-d-lbl" x="442" y="53" font-size="10.2" font-weight="700" fill="#0a192f">10 mm &Oslash;</text>
 
-            <line id="p1-fb-wptr" x1="513" y1="142" x2="542" y2="142" stroke="#1e56a0" stroke-width="1.2" />
-            <text id="p1-fb-wlbl" x="510" y="145" text-anchor="end" font-size="10" font-weight="700" fill="#1e56a0">Water</text>
-            <line id="p1-fb-hg-ptr" x1="458" y1="252" x2="432" y2="274" stroke="#64748b" stroke-width="1.1" />
-            <text id="p1-fb-hg-lbl" x="461" y="255" font-size="10.2" font-weight="700" fill="#334155">Mercury</text>
+            <line id="p28-fb-wptr" x1="513" y1="142" x2="542" y2="142" stroke="#1e56a0" stroke-width="1.2" />
+            <text id="p28-fb-wlbl" x="510" y="145" text-anchor="end" font-size="10" font-weight="700" fill="#1e56a0">Water</text>
+            <line id="p28-fb-hg-ptr" x1="458" y1="252" x2="432" y2="274" stroke="#64748b" stroke-width="1.1" />
+            <text id="p28-fb-hg-lbl" x="461" y="255" font-size="10.2" font-weight="700" fill="#334155">Mercury</text>
 
-            <line id="p1-fb-R-line" x1="392" y1="192" x2="392" y2="200" stroke="#d97706" stroke-width="1.6" />
-            <line id="p1-fb-R-ext" x1="386" y1="192" x2="414" y2="192" stroke="#d97706" stroke-width="1" stroke-dasharray="2,2" />
-            <text id="p1-fb-R-lbl" x="392" y="182" text-anchor="middle" font-size="9.8" font-weight="800" fill="#b45309">R = 11.2 mm</text>
+            <line id="p28-fb-R-line" x1="392" y1="192" x2="392" y2="200" stroke="#d97706" stroke-width="1.6" />
+            <line id="p28-fb-R-ext" x1="386" y1="192" x2="414" y2="192" stroke="#d97706" stroke-width="1" stroke-dasharray="2,2" />
+            <text id="p28-fb-R-lbl" x="392" y="182" text-anchor="middle" font-size="9.8" font-weight="800" fill="#b45309">R = 11.2 mm</text>
 
-            <line id="p1-fb-xl-bot" x1="342" y1="286" x2="414" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
-            <line id="p1-fb-xl-line" x1="392" y1="202" x2="392" y2="284" stroke="#0a192f" stroke-width="1.3"
-                  marker-start="url(#p1-dim-start)" marker-end="url(#p1-dim-end)" />
-            <text id="p1-fb-xl-lbl" x="380" y="243" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0a192f" transform="rotate(-90 380 243)">x = 114.4</text>
+            <line id="p28-fb-xl-bot" x1="342" y1="286" x2="414" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fb-xl-line" x1="392" y1="202" x2="392" y2="284" stroke="#0a192f" stroke-width="1.3"
+                  marker-start="url(#p28-dim-start)" marker-end="url(#p28-dim-end)" />
+            <text id="p28-fb-xl-lbl" x="380" y="243" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0a192f" transform="rotate(-90 380 243)">x = 114.4</text>
 
-            <line id="p1-fb-hL-ext" x1="342" y1="192" x2="385" y2="192" stroke="#1e56a0" stroke-width="1" stroke-dasharray="2,2" />
-            <line id="p1-fb-hL-line" x1="350" y1="194" x2="350" y2="284" stroke="#1e56a0" stroke-width="1.6"
-                  marker-start="url(#p1-accent-start)" marker-end="url(#p1-accent-end)" />
-            <text id="p1-fb-hL-lbl" x="338" y="239" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e56a0" transform="rotate(-90 338 239)">h_L = 125.6</text>
+            <line id="p28-fb-hL-ext" x1="342" y1="192" x2="385" y2="192" stroke="#1e56a0" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fb-hL-line" x1="350" y1="194" x2="350" y2="284" stroke="#1e56a0" stroke-width="1.6"
+                  marker-start="url(#p28-accent-start)" marker-end="url(#p28-accent-end)" />
+            <text id="p28-fb-hL-lbl" x="338" y="239" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e56a0" transform="rotate(-90 338 239)">h_L = 125.6</text>
 
-            <line id="p1-fb-h-ext" x1="558" y1="86" x2="626" y2="86" stroke="#1e56a0" stroke-width="1" stroke-dasharray="2,2" />
-            <line id="p1-fb-hr-bot" x1="558" y1="286" x2="626" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fb-h-ext" x1="558" y1="86" x2="626" y2="86" stroke="#1e56a0" stroke-width="1" stroke-dasharray="2,2" />
+            <line id="p28-fb-hr-bot" x1="558" y1="286" x2="626" y2="286" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
 
-            <line id="p1-fb-h-line" x1="581" y1="88" x2="581" y2="198" stroke="#1e56a0" stroke-width="1.4"
-                  marker-start="url(#p1-dim-start)" marker-end="url(#p1-dim-end)" />
-            <text id="p1-fb-h-lbl" x="593" y="143" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e56a0" transform="rotate(-90 593 143)">h = 152.8</text>
+            <line id="p28-fb-h-line" x1="581" y1="88" x2="581" y2="198" stroke="#1e56a0" stroke-width="1.4"
+                  marker-start="url(#p28-dim-start)" marker-end="url(#p28-dim-end)" />
+            <text id="p28-fb-h-lbl" x="593" y="143" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e56a0" transform="rotate(-90 593 143)">h = 152.8</text>
 
-            <line id="p1-fb-xr-line" x1="581" y1="202" x2="581" y2="284" stroke="#0a192f" stroke-width="1.3"
-                  marker-start="url(#p1-dim-start)" marker-end="url(#p1-dim-end)" />
-            <text id="p1-fb-xr-lbl" x="593" y="243" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0a192f" transform="rotate(-90 593 243)">x = 114.4</text>
+            <line id="p28-fb-xr-line" x1="581" y1="202" x2="581" y2="284" stroke="#0a192f" stroke-width="1.3"
+                  marker-start="url(#p28-dim-start)" marker-end="url(#p28-dim-end)" />
+            <text id="p28-fb-xr-lbl" x="593" y="243" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0a192f" transform="rotate(-90 593 243)">x = 114.4</text>
 
-            <line id="p1-fb-hR-line" x1="618" y1="88" x2="618" y2="284" stroke="#1e56a0" stroke-width="1.6"
-                  marker-start="url(#p1-accent-start)" marker-end="url(#p1-accent-end)" />
-            <text id="p1-fb-hR-lbl" x="632" y="186" text-anchor="middle" font-size="10.4" font-weight="800" fill="#1e56a0" transform="rotate(-90 632 186)">h_R = 267.2</text>
+            <line id="p28-fb-hR-line" x1="618" y1="88" x2="618" y2="284" stroke="#1e56a0" stroke-width="1.6"
+                  marker-start="url(#p28-accent-start)" marker-end="url(#p28-accent-end)" />
+            <text id="p28-fb-hR-lbl" x="632" y="186" text-anchor="middle" font-size="10.4" font-weight="800" fill="#1e56a0" transform="rotate(-90 632 186)">h_R = 267.2</text>
 
-            <line id="p1-fb-b-ext-l" x1="422" y1="292" x2="422" y2="318" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fb-b-ext-r" x1="550" y1="292" x2="550" y2="318" stroke="#64748b" stroke-width="1" />
-            <line id="p1-fb-b-line" x1="425" y1="311" x2="547" y2="311" stroke="#0a192f" stroke-width="1.3"
-                  marker-start="url(#p1-dim-start)" marker-end="url(#p1-dim-end)" />
+            <line id="p28-fb-b-ext-l" x1="422" y1="292" x2="422" y2="318" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fb-b-ext-r" x1="550" y1="292" x2="550" y2="318" stroke="#64748b" stroke-width="1" />
+            <line id="p28-fb-b-line" x1="425" y1="311" x2="547" y2="311" stroke="#0a192f" stroke-width="1.3"
+                  marker-start="url(#p28-dim-start)" marker-end="url(#p28-dim-end)" />
             <rect x="453" y="302" width="66" height="16" fill="#ffffff" />
-            <text id="p1-fb-b-lbl" x="486" y="314" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a192f">120 mm</text>
+            <text id="p28-fb-b-lbl" x="486" y="314" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a192f">120 mm</text>
 
             <text x="486" y="346" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0a192f">Figure (b)</text>
           </svg>
@@ -1153,9 +1153,9 @@
           </div>
         </div>
 
-        <div class="status-banner" id="p1-status-banner">
-          <span id="p1-status-text">&#10003; EQUILIBRIUM &amp; VOLUME VERIFIED &mdash; Bottom fluid remains in both legs</span>
-          <span id="p1-status-extra">p&#x2082; = 1.499 kPa (152.79 mm H&#x2082;O)</span>
+        <div class="status-banner" id="p28-status-banner">
+          <span id="p28-status-text">&#10003; EQUILIBRIUM &amp; VOLUME VERIFIED &mdash; Bottom fluid remains in both legs</span>
+          <span id="p28-status-extra">p&#x2082; = 1.499 kPa (152.79 mm H&#x2082;O)</span>
         </div>
       </div>
 
@@ -1165,7 +1165,7 @@
           <span>Step-by-Step Hydraulic Analysis</span>
           <span class="sub">Formula &rarr; Live Substitution &rarr; Result</span>
         </div>
-        <ol class="steps-grid" id="p1-steps"></ol>
+        <ol class="steps-grid" id="p28-steps"></ol>
       </div>
 
       <!-- FINAL ANSWERS (Strictly 2 Dark Navy & Gold Cards: h_R & h_L) -->
@@ -1178,14 +1178,14 @@
         <div class="final-grid">
           <div class="result-box">
             <span class="result-label">1. Right-Hand Leg (<i>h</i><sub>R</sub>)</span>
-            <strong id="p1-out-hR" class="result-value">267.17 mm</strong>
-            <span id="p1-out-hR-sub" class="result-note">26.72 cm (0.2672 m)</span>
+            <strong id="p28-out-hR" class="result-value">267.17 mm</strong>
+            <span id="p28-out-hR-sub" class="result-note">26.72 cm (0.2672 m)</span>
           </div>
 
           <div class="result-box">
             <span class="result-label">2. Left-Hand Leg (<i>h</i><sub>L</sub>)</span>
-            <strong id="p1-out-hL" class="result-value">125.62 mm</strong>
-            <span id="p1-out-hL-sub" class="result-note">12.56 cm (0.1256 m)</span>
+            <strong id="p28-out-hL" class="result-value">125.62 mm</strong>
+            <span id="p28-out-hL-sub" class="result-note">12.56 cm (0.1256 m)</span>
           </div>
         </div>
 
@@ -1205,38 +1205,38 @@
                 <tr>
                   <td>Poured Fluid Column Height</td>
                   <td><i>h</i></td>
-                  <td class="val-cell" id="p1-fin-h">152.79 mm</td>
-                  <td class="val-cell" id="p1-fin-h-alt">15.28 cm (0.1528 m)</td>
+                  <td class="val-cell" id="p28-fin-h">152.79 mm</td>
+                  <td class="val-cell" id="p28-fin-h-alt">15.28 cm (0.1528 m)</td>
                 </tr>
                 <tr>
                   <td>Bottom Fluid Rise Above Datum 2&ndash;2</td>
                   <td><i>R</i></td>
-                  <td class="val-cell" id="p1-fin-R">11.23 mm</td>
-                  <td class="val-cell" id="p1-fin-R-alt">1.12 cm (p&#x2082; = 1.499 kPa)</td>
+                  <td class="val-cell" id="p28-fin-R">11.23 mm</td>
+                  <td class="val-cell" id="p28-fin-R-alt">1.12 cm (p&#x2082; = 1.499 kPa)</td>
                 </tr>
                 <tr>
                   <td>Interface Level Above Base</td>
                   <td><i>x</i></td>
-                  <td class="val-cell" id="p1-fin-x">114.38 mm</td>
-                  <td class="val-cell" id="p1-fin-x-alt">Drop from h&#x2080;: 5.62 mm</td>
+                  <td class="val-cell" id="p28-fin-x">114.38 mm</td>
+                  <td class="val-cell" id="p28-fin-x-alt">Drop from h&#x2080;: 5.62 mm</td>
                 </tr>
                 <tr class="main-row">
                   <td>Right-Hand Leg Ultimate Height (Final Answer 1)</td>
                   <td><i>h</i><sub>R</sub></td>
-                  <td class="val-cell" id="p1-fin-hR-row">267.17 mm</td>
-                  <td class="val-cell" id="p1-fin-hR-alt">26.72 cm (0.2672 m)</td>
+                  <td class="val-cell" id="p28-fin-hR-row">267.17 mm</td>
+                  <td class="val-cell" id="p28-fin-hR-alt">26.72 cm (0.2672 m)</td>
                 </tr>
                 <tr class="main-row">
                   <td>Left-Hand Leg Ultimate Height (Final Answer 2)</td>
                   <td><i>h</i><sub>L</sub></td>
-                  <td class="val-cell" id="p1-fin-hL-row">125.62 mm</td>
-                  <td class="val-cell" id="p1-fin-hL-alt">12.56 cm (0.1256 m)</td>
+                  <td class="val-cell" id="p28-fin-hL-row">125.62 mm</td>
+                  <td class="val-cell" id="p28-fin-hL-alt">12.56 cm (0.1256 m)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div class="rounding-note" id="p1-rounding-note">
+          <div class="rounding-note" id="p28-rounding-note">
             <strong>Precision note:</strong> This solver retains full floating-point precision through every step. Gage pressure at datum 2&ndash;2 uses &gamma;<sub>w</sub> = 9,810 N/m<sup>3</sup>.
           </div>
         </div>
@@ -1253,7 +1253,7 @@
     </section>
 
     <div class="footer-bar">
-      CE 3105 Hydraulics &bull; Problem 28 &bull; Standalone Interactive Solver (SI Units)
+      CE 3105 Hydraulics &bull; Problem P28 &bull; Standalone Interactive Solver (SI Units)
     </div>
   </main>
 
@@ -1263,112 +1263,112 @@
       const GAMMA_W = 9810; // N/m^3
 
       // Inputs & Sliders
-      const elD = document.getElementById("p1-d");
-      const elH0 = document.getElementById("p1-h0");
-      const elB = document.getElementById("p1-b");
-      const elV = document.getElementById("p1-V");
-      const elSgm = document.getElementById("p1-sgm");
-      const elSgp = document.getElementById("p1-sgp");
+      const elD = document.getElementById("p28-d");
+      const elH0 = document.getElementById("p28-h0");
+      const elB = document.getElementById("p28-b");
+      const elV = document.getElementById("p28-V");
+      const elSgm = document.getElementById("p28-sgm");
+      const elSgp = document.getElementById("p28-sgp");
 
-      const slD = document.getElementById("p1-d-slider");
-      const slH0 = document.getElementById("p1-h0-slider");
-      const slB = document.getElementById("p1-b-slider");
-      const slV = document.getElementById("p1-V-slider");
-      const slSgm = document.getElementById("p1-sgm-slider");
-      const slSgp = document.getElementById("p1-sgp-slider");
+      const slD = document.getElementById("p28-d-slider");
+      const slH0 = document.getElementById("p28-h0-slider");
+      const slB = document.getElementById("p28-b-slider");
+      const slV = document.getElementById("p28-V-slider");
+      const slSgm = document.getElementById("p28-sgm-slider");
+      const slSgp = document.getElementById("p28-sgp-slider");
 
       // Statement spans & hints
-      const stmtD = document.getElementById("p1-stmt-d");
-      const stmtB = document.getElementById("p1-stmt-b");
-      const stmtH0 = document.getElementById("p1-stmt-h0");
-      const stmtSgm = document.getElementById("p1-stmt-sgm");
-      const stmtV = document.getElementById("p1-stmt-V");
-      const stmtSgp = document.getElementById("p1-stmt-sgp");
+      const stmtD = document.getElementById("p28-stmt-d");
+      const stmtB = document.getElementById("p28-stmt-b");
+      const stmtH0 = document.getElementById("p28-stmt-h0");
+      const stmtSgm = document.getElementById("p28-stmt-sgm");
+      const stmtV = document.getElementById("p28-stmt-V");
+      const stmtSgp = document.getElementById("p28-stmt-sgp");
 
-      const hintD = document.getElementById("p1-hint-d");
-      const hintH0 = document.getElementById("p1-hint-h0");
-      const hintB = document.getElementById("p1-hint-b");
-      const hintV = document.getElementById("p1-hint-V");
-      const hintSgm = document.getElementById("p1-hint-sgm");
-      const hintSgp = document.getElementById("p1-hint-sgp");
+      const hintD = document.getElementById("p28-hint-d");
+      const hintH0 = document.getElementById("p28-hint-h0");
+      const hintB = document.getElementById("p28-hint-b");
+      const hintV = document.getElementById("p28-hint-V");
+      const hintSgm = document.getElementById("p28-hint-sgm");
+      const hintSgp = document.getElementById("p28-hint-sgp");
 
       // Final Navy Cards (Strictly 2 Answers: h_R & h_L)
-      const outHR = document.getElementById("p1-out-hR");
-      const outHRSub = document.getElementById("p1-out-hR-sub");
-      const outHL = document.getElementById("p1-out-hL");
-      const outHLSub = document.getElementById("p1-out-hL-sub");
+      const outHR = document.getElementById("p28-out-hR");
+      const outHRSub = document.getElementById("p28-out-hR-sub");
+      const outHL = document.getElementById("p28-out-hL");
+      const outHLSub = document.getElementById("p28-out-hL-sub");
 
       // Supporting Breakdown Table
-      const finH = document.getElementById("p1-fin-h");
-      const finHAlt = document.getElementById("p1-fin-h-alt");
-      const finR = document.getElementById("p1-fin-R");
-      const finRAlt = document.getElementById("p1-fin-R-alt");
-      const finX = document.getElementById("p1-fin-x");
-      const finXAlt = document.getElementById("p1-fin-x-alt");
-      const finHRRow = document.getElementById("p1-fin-hR-row");
-      const finHRAlt = document.getElementById("p1-fin-hR-alt");
-      const finHLRow = document.getElementById("p1-fin-hL-row");
-      const finHLAlt = document.getElementById("p1-fin-hL-alt");
-      const roundingNote = document.getElementById("p1-rounding-note");
+      const finH = document.getElementById("p28-fin-h");
+      const finHAlt = document.getElementById("p28-fin-h-alt");
+      const finR = document.getElementById("p28-fin-R");
+      const finRAlt = document.getElementById("p28-fin-R-alt");
+      const finX = document.getElementById("p28-fin-x");
+      const finXAlt = document.getElementById("p28-fin-x-alt");
+      const finHRRow = document.getElementById("p28-fin-hR-row");
+      const finHRAlt = document.getElementById("p28-fin-hR-alt");
+      const finHLRow = document.getElementById("p28-fin-hL-row");
+      const finHLAlt = document.getElementById("p28-fin-hL-alt");
+      const roundingNote = document.getElementById("p28-rounding-note");
 
       // Alerts & Steps
-      const elError = document.getElementById("p1-error");
-      const elBanner = document.getElementById("p1-status-banner");
-      const elStatusText = document.getElementById("p1-status-text");
-      const elStatusExtra = document.getElementById("p1-status-extra");
-      const elSteps = document.getElementById("p1-steps");
-      const elReset = document.getElementById("p1-reset-btn");
+      const elError = document.getElementById("p28-error");
+      const elBanner = document.getElementById("p28-status-banner");
+      const elStatusText = document.getElementById("p28-status-text");
+      const elStatusExtra = document.getElementById("p28-status-extra");
+      const elSteps = document.getElementById("p28-steps");
+      const elReset = document.getElementById("p28-reset-btn");
 
       // SVG Elements
-      const faHg = document.getElementById("p1-fa-hg");
-      const faTube = document.getElementById("p1-fa-tube");
-      const faDExtL = document.getElementById("p1-fa-d-ext-l");
-      const faDExtR = document.getElementById("p1-fa-d-ext-r");
-      const faDLine = document.getElementById("p1-fa-d-line");
-      const faDLbl = document.getElementById("p1-fa-d-lbl");
-      const faHgPtr = document.getElementById("p1-fa-hg-ptr");
-      const faHlExt = document.getElementById("p1-fa-hl-ext");
-      const faHlLine = document.getElementById("p1-fa-hl-line");
-      const faHlLbl = document.getElementById("p1-fa-hl-lbl");
-      const faHrExt = document.getElementById("p1-fa-hr-ext");
-      const faHrLine = document.getElementById("p1-fa-hr-line");
-      const faHrLbl = document.getElementById("p1-fa-hr-lbl");
-      const faBLbl = document.getElementById("p1-fa-b-lbl");
+      const faHg = document.getElementById("p28-fa-hg");
+      const faTube = document.getElementById("p28-fa-tube");
+      const faDExtL = document.getElementById("p28-fa-d-ext-l");
+      const faDExtR = document.getElementById("p28-fa-d-ext-r");
+      const faDLine = document.getElementById("p28-fa-d-line");
+      const faDLbl = document.getElementById("p28-fa-d-lbl");
+      const faHgPtr = document.getElementById("p28-fa-hg-ptr");
+      const faHlExt = document.getElementById("p28-fa-hl-ext");
+      const faHlLine = document.getElementById("p28-fa-hl-line");
+      const faHlLbl = document.getElementById("p28-fa-hl-lbl");
+      const faHrExt = document.getElementById("p28-fa-hr-ext");
+      const faHrLine = document.getElementById("p28-fa-hr-line");
+      const faHrLbl = document.getElementById("p28-fa-hr-lbl");
+      const faBLbl = document.getElementById("p28-fa-b-lbl");
 
-      const fbHg = document.getElementById("p1-fb-hg");
-      const fbWater = document.getElementById("p1-fb-water");
-      const fbWaterPat = document.getElementById("p1-fb-water-pat");
-      const fbWTop = document.getElementById("p1-fb-wtop");
-      const fbMLeft = document.getElementById("p1-fb-mleft");
-      const fbTube = document.getElementById("p1-fb-tube");
-      const fbDatum = document.getElementById("p1-fb-datum");
-      const fbPt1 = document.getElementById("p1-fb-pt1");
-      const fbPt2r = document.getElementById("p1-fb-pt2r");
-      const fbPt2l = document.getElementById("p1-fb-pt2l");
-      const fbPt3 = document.getElementById("p1-fb-pt3");
-      const fbDExtL = document.getElementById("p1-fb-d-ext-l");
-      const fbDExtR = document.getElementById("p1-fb-d-ext-r");
-      const fbDLine = document.getElementById("p1-fb-d-line");
-      const fbDLbl = document.getElementById("p1-fb-d-lbl");
-      const fbWPtr = document.getElementById("p1-fb-wptr");
-      const fbWLbl = document.getElementById("p1-fb-wlbl");
-      const fbHgPtr = document.getElementById("p1-fb-hg-ptr");
-      const fbRLine = document.getElementById("p1-fb-R-line");
-      const fbRExt = document.getElementById("p1-fb-R-ext");
-      const fbRLbl = document.getElementById("p1-fb-R-lbl");
-      const fbXlLine = document.getElementById("p1-fb-xl-line");
-      const fbXlLbl = document.getElementById("p1-fb-xl-lbl");
-      const fbHLExt = document.getElementById("p1-fb-hL-ext");
-      const fbHLLine = document.getElementById("p1-fb-hL-line");
-      const fbHLLbl = document.getElementById("p1-fb-hL-lbl");
-      const fbHExt = document.getElementById("p1-fb-h-ext");
-      const fbHLine = document.getElementById("p1-fb-h-line");
-      const fbHLbl = document.getElementById("p1-fb-h-lbl");
-      const fbXrLine = document.getElementById("p1-fb-xr-line");
-      const fbXrLbl = document.getElementById("p1-fb-xr-lbl");
-      const fbHRLine = document.getElementById("p1-fb-hR-line");
-      const fbHRLbl = document.getElementById("p1-fb-hR-lbl");
-      const fbBLbl = document.getElementById("p1-fb-b-lbl");
+      const fbHg = document.getElementById("p28-fb-hg");
+      const fbWater = document.getElementById("p28-fb-water");
+      const fbWaterPat = document.getElementById("p28-fb-water-pat");
+      const fbWTop = document.getElementById("p28-fb-wtop");
+      const fbMLeft = document.getElementById("p28-fb-mleft");
+      const fbTube = document.getElementById("p28-fb-tube");
+      const fbDatum = document.getElementById("p28-fb-datum");
+      const fbPt1 = document.getElementById("p28-fb-pt1");
+      const fbPt2r = document.getElementById("p28-fb-pt2r");
+      const fbPt2l = document.getElementById("p28-fb-pt2l");
+      const fbPt3 = document.getElementById("p28-fb-pt3");
+      const fbDExtL = document.getElementById("p28-fb-d-ext-l");
+      const fbDExtR = document.getElementById("p28-fb-d-ext-r");
+      const fbDLine = document.getElementById("p28-fb-d-line");
+      const fbDLbl = document.getElementById("p28-fb-d-lbl");
+      const fbWPtr = document.getElementById("p28-fb-wptr");
+      const fbWLbl = document.getElementById("p28-fb-wlbl");
+      const fbHgPtr = document.getElementById("p28-fb-hg-ptr");
+      const fbRLine = document.getElementById("p28-fb-R-line");
+      const fbRExt = document.getElementById("p28-fb-R-ext");
+      const fbRLbl = document.getElementById("p28-fb-R-lbl");
+      const fbXlLine = document.getElementById("p28-fb-xl-line");
+      const fbXlLbl = document.getElementById("p28-fb-xl-lbl");
+      const fbHLExt = document.getElementById("p28-fb-hL-ext");
+      const fbHLLine = document.getElementById("p28-fb-hL-line");
+      const fbHLLbl = document.getElementById("p28-fb-hL-lbl");
+      const fbHExt = document.getElementById("p28-fb-h-ext");
+      const fbHLine = document.getElementById("p28-fb-h-line");
+      const fbHLbl = document.getElementById("p28-fb-h-lbl");
+      const fbXrLine = document.getElementById("p28-fb-xr-line");
+      const fbXrLbl = document.getElementById("p28-fb-xr-lbl");
+      const fbHRLine = document.getElementById("p28-fb-hR-line");
+      const fbHRLbl = document.getElementById("p28-fb-hR-lbl");
+      const fbBLbl = document.getElementById("p28-fb-b-lbl");
 
       // Pure HTML/CSS Stacked Fraction Helper
       function frac(num, den) {
@@ -1624,7 +1624,7 @@
         fbBLbl.textContent = `${fmt(b_mm, 0)} mm`;
       }
 
-      function solveP1() {
+      function solveP28() {
         const d_mm = parseNum(elD);
         const h0 = parseNum(elH0);
         const b_mm = parseNum(elB);
@@ -1880,11 +1880,11 @@
       function bindPair(numEl, sliderEl) {
         numEl.addEventListener("input", () => {
           syncSlider(sliderEl, parseNum(numEl));
-          solveP1();
+          solveP28();
         });
         sliderEl.addEventListener("input", () => {
           numEl.value = sliderEl.value;
-          solveP1();
+          solveP28();
         });
       }
 
@@ -1899,7 +1899,7 @@
         btn.addEventListener("click", () => {
           elSgm.value = btn.dataset.sgm;
           syncSlider(slSgm, Number(btn.dataset.sgm));
-          solveP1();
+          solveP28();
         });
       });
 
@@ -1907,7 +1907,7 @@
         btn.addEventListener("click", () => {
           elSgp.value = btn.dataset.sgp;
           syncSlider(slSgp, Number(btn.dataset.sgp));
-          solveP1();
+          solveP28();
         });
       });
 
@@ -1918,11 +1918,11 @@
         elV.value = DEFAULTS.V; syncSlider(slV, DEFAULTS.V);
         elSgm.value = DEFAULTS.sgm; syncSlider(slSgm, DEFAULTS.sgm);
         elSgp.value = DEFAULTS.sgp.toFixed(2); syncSlider(slSgp, DEFAULTS.sgp);
-        solveP1();
+        solveP28();
       });
 
-      window.solveP1 = solveP1;
-      solveP1();
+      window.solveP28 = solveP28;
+      solveP28();
     })();
   </script>
 </body>
